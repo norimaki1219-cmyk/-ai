@@ -1,0 +1,9 @@
+[
+  ["私はAIです。あなたは人間です。", "#1 say (ag.voice is:(ag of:th.box)) !see %100\n#2 say (ag.take is:ag.life) !infer %90"],
+  ["今日は日本語です。", "#1 say (th.voice of:tm\"2026-12-10\" is:@ja) !rule(Owner) %100"],
+  ["今日は日本の人が当番です。", "#1 say (ag.loop+take of:tm\"2026-12-10\" is:(ag.life of:@jp)) !rule(Owner) %100"],
+  ["明日はあなたが当番です。", "#1 say (ag.loop+take of:tm\"2026-12-11\" is:ag.take) !rule(Owner) %100"],
+  ["明日は当番をお願いします。", "#1 req @Dots (ac.loop+take t:tm\"2026-12-11\")"],
+  ["来週はあなたが会議室で当番です。", "#1 say (ac.loop+take ag:ag.take at:pl.many+voice dur:tm\"2026-12-14..2026-12-20\") !rule(Owner) %100"],
+  ["明日は会議室で学びます。", "#1 say (ac.eye+list ag:ag.voice at:pl.many+voice t:tm\"2026-12-11\") !rule(ag.voice) %100"]
+]

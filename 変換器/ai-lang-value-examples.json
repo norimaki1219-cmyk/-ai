@@ -1,0 +1,9 @@
+[
+  ["引用の語：あなたに ありがとう（気持ち）", "#1 feel (ja\"ありがとう\" to:ag.take)"],
+  ["もの・場所の値と、前の発言への返事：引き受けた", "#1 req @Dots (ac.eye th:th\"dict.json\" at:pl\"agents\")\n#2 will re:^1"],
+  ["前の発言を語にする：発言1を終える", "#3 say (ac.halt+fit th:^1) !see %100"],
+  ["数：試験を208件終える", "#1 say (ac.halt+fit th:th.eye n:208) !test %100"],
+  ["量：ものは 2.5 kg", "#1 say (th is:si\"2.5 kg\") !see %100"],
+  ["化学：化学式と反応式", "#1 say (th is:chem\"H2O\") !doc %100\n#2 say (th is:chem\"2H2 + O2 -> 2H2O\") !doc %100"],
+  ["数式：等式と、文字を含む式", "#1 say (th is:math\"2 + 3 = 5\") !test %100\n#2 say (th is:math\"E = \\frac{1}{2}mv^2\") !doc %100"]
+]

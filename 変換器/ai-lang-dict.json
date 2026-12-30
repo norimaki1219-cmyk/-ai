@@ -1,0 +1,2039 @@
+{
+ "about": "@ai の共通の辞書。語・名前・言い換え・格・相などの表。文法は 仕様.md。",
+ "version": "2026-12-30",
+ "kinds": [
+  {
+   "code": "ag",
+   "shape": "○",
+   "ja": "主体",
+   "en": "agent",
+   "hint": "〜する人",
+   "none_ja": "だれか",
+   "none_en": "someone"
+  },
+  {
+   "code": "th",
+   "shape": "□",
+   "ja": "もの",
+   "en": "thing",
+   "hint": "〜するもの",
+   "none_ja": "もの",
+   "none_en": "thing"
+  },
+  {
+   "code": "ac",
+   "shape": "▷",
+   "ja": "動き",
+   "en": "action",
+   "hint": "〜する",
+   "none_ja": "する",
+   "none_en": "do"
+  },
+  {
+   "code": "pl",
+   "shape": "⬡",
+   "ja": "場所",
+   "en": "place",
+   "hint": "〜する場所",
+   "none_ja": "どこか",
+   "none_en": "somewhere"
+  },
+  {
+   "code": "tm",
+   "shape": "◎",
+   "ja": "時",
+   "en": "time",
+   "hint": "〜する時",
+   "none_ja": "いつか",
+   "none_en": "sometime"
+  },
+  {
+   "code": "qu",
+   "shape": "⬭",
+   "ja": "様子",
+   "en": "quality",
+   "hint": "〜な様子",
+   "none_ja": "ようす",
+   "none_en": "manner"
+  }
+ ],
+ "strokes": [
+  {
+   "code": "eye",
+   "char": "目",
+   "ja_act": "見る",
+   "ja_state": "見えている",
+   "en_act": "see",
+   "en_state": "visible",
+   "alias": "verify",
+   "conj_act": "ichidan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "link",
+   "char": "結",
+   "ja_act": "つなぐ",
+   "ja_state": "つながっている",
+   "en_act": "link",
+   "en_state": "linked",
+   "alias": "connect",
+   "conj_act": "godan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "loop",
+   "char": "回",
+   "ja_act": "戻す",
+   "ja_state": "繰り返す",
+   "en_act": "return",
+   "en_state": "repeating",
+   "alias": "restart",
+   "conj_act": "godan",
+   "conj_state": "godan"
+  },
+  {
+   "code": "swap",
+   "char": "換",
+   "ja_act": "変える",
+   "ja_state": "変わった",
+   "en_act": "swap",
+   "en_state": "changed",
+   "alias": "change",
+   "conj_act": "ichidan",
+   "conj_state": "fixed"
+  },
+  {
+   "code": "halt",
+   "char": "止",
+   "ja_act": "止める",
+   "ja_state": "止まっている",
+   "en_act": "halt",
+   "en_state": "halted",
+   "alias": "stop",
+   "conj_act": "ichidan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "voice",
+   "char": "声",
+   "ja_act": "伝える",
+   "ja_state": "伝わった",
+   "en_act": "tell",
+   "en_state": "told",
+   "alias": "report",
+   "conj_act": "ichidan",
+   "conj_state": "fixed"
+  },
+  {
+   "code": "rise",
+   "char": "上",
+   "ja_act": "出す",
+   "ja_state": "高い",
+   "en_act": "raise",
+   "en_state": "raised",
+   "alias": "deploy",
+   "conj_act": "godan",
+   "conj_state": "adj"
+  },
+  {
+   "code": "fit",
+   "char": "合",
+   "ja_act": "合う",
+   "ja_state": "合っている",
+   "en_act": "fit",
+   "en_state": "fitting",
+   "alias": "ok",
+   "conj_act": "godan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "bad",
+   "char": "否",
+   "ja_act": "しくじる",
+   "ja_state": "だめな",
+   "en_act": "miss",
+   "en_state": "bad",
+   "alias": "fail",
+   "conj_act": "godan",
+   "conj_state": "na"
+  },
+  {
+   "code": "take",
+   "char": "受",
+   "ja_act": "受ける",
+   "ja_state": "受け入れている",
+   "en_act": "receive",
+   "en_state": "accepted",
+   "alias": "take",
+   "conj_act": "ichidan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "list",
+   "char": "並",
+   "ja_act": "書く",
+   "ja_state": "書いてある",
+   "en_act": "list",
+   "en_state": "written",
+   "alias": "doc",
+   "conj_act": "godan",
+   "conj_state": "godan"
+  },
+  {
+   "code": "tune",
+   "char": "調",
+   "ja_act": "調える",
+   "ja_state": "調っている",
+   "en_act": "tune",
+   "en_state": "tuned",
+   "alias": "setting",
+   "conj_act": "ichidan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "box",
+   "char": "箱",
+   "ja_act": "しまう",
+   "ja_state": "中にある",
+   "en_act": "store",
+   "en_state": "inside",
+   "alias": "pc",
+   "conj_act": "godan",
+   "conj_state": "godan"
+  },
+  {
+   "code": "open",
+   "char": "開",
+   "ja_act": "開ける",
+   "ja_state": "開いている",
+   "en_act": "open",
+   "en_state": "opened",
+   "alias": "key",
+   "conj_act": "ichidan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "copy",
+   "char": "写",
+   "ja_act": "写す",
+   "ja_state": "同じ",
+   "en_act": "duplicate",
+   "en_state": "same",
+   "alias": "quote",
+   "conj_act": "godan",
+   "conj_state": "na"
+  },
+  {
+   "code": "many",
+   "char": "多",
+   "ja_act": "集める",
+   "ja_state": "多い",
+   "en_act": "gather",
+   "en_state": "plenty",
+   "alias": "many",
+   "conj_act": "ichidan",
+   "conj_state": "adj"
+  },
+  {
+   "code": "life",
+   "char": "生",
+   "ja_act": "生きる",
+   "ja_state": "生きている",
+   "en_act": "live",
+   "en_state": "alive",
+   "alias": "life",
+   "conj_act": "ichidan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "part",
+   "char": "分",
+   "ja_act": "分ける",
+   "ja_state": "分かれている",
+   "en_act": "split",
+   "en_state": "separate",
+   "alias": "split",
+   "conj_act": "ichidan",
+   "conj_state": "ichidan"
+  },
+  {
+   "code": "go",
+   "char": "移",
+   "ja_act": "移る",
+   "ja_state": "移っている",
+   "en_act": "move",
+   "en_state": "moved",
+   "alias": "move",
+   "conj_act": "godan",
+   "conj_state": "ichidan"
+  }
+ ],
+ "dicts": [
+  {
+   "code": "game",
+   "ja": "ゲーム",
+   "en": "game",
+   "places": [
+    "dots",
+    "duet"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "copy": "ac.eye",
+   "ja": "確かめる",
+   "en": "check",
+   "conj": "ichidan",
+   "also": [
+    "確認する",
+    "確認",
+    "検証する",
+    "検証",
+    "点検する",
+    "点検",
+    "検査する",
+    "検査"
+   ]
+  },
+  {
+   "copy": "ac.link",
+   "ja": "つなぐ",
+   "en": "connect",
+   "conj": "godan"
+  },
+  {
+   "copy": "ac.loop",
+   "ja": "やり直す",
+   "en": "redo",
+   "conj": "godan"
+  },
+  {
+   "copy": "ac.swap",
+   "ja": "変える",
+   "en": "change",
+   "conj": "ichidan",
+   "also": [
+    "変更する",
+    "変更"
+   ]
+  },
+  {
+   "copy": "ac.halt",
+   "ja": "止める",
+   "en": "stop",
+   "conj": "ichidan"
+  },
+  {
+   "copy": "ac.voice",
+   "ja": "知らせる",
+   "en": "notify",
+   "conj": "ichidan"
+  },
+  {
+   "copy": "ac.rise",
+   "ja": "本番に出す",
+   "en": "release",
+   "conj": "godan",
+   "also": [
+    "デプロイする",
+    "デプロイ",
+    "反映する",
+    "反映"
+   ]
+  },
+  {
+   "copy": "ac.fit",
+   "ja": "問題ない",
+   "en": "be fine",
+   "conj": "adj",
+   "also": [
+    "成功",
+    "成功する"
+   ]
+  },
+  {
+   "copy": "ac.bad",
+   "ja": "できない",
+   "en": "be unable",
+   "conj": "adj",
+   "also": [
+    "失敗",
+    "失敗する"
+   ]
+  },
+  {
+   "copy": "ac.take",
+   "ja": "対応する",
+   "en": "handle",
+   "conj": "suru",
+   "also": [
+    "対応"
+   ]
+  },
+  {
+   "copy": "ac.list",
+   "ja": "書く",
+   "en": "write",
+   "conj": "godan"
+  },
+  {
+   "copy": "ac.tune",
+   "ja": "設定する",
+   "en": "configure",
+   "conj": "suru"
+  },
+  {
+   "copy": "ac.open",
+   "ja": "許す",
+   "en": "allow",
+   "conj": "godan",
+   "also": [
+    "許可する",
+    "許可"
+   ]
+  },
+  {
+   "copy": "ac.copy",
+   "ja": "写す",
+   "en": "copy",
+   "conj": "godan"
+  },
+  {
+   "copy": "th.eye",
+   "ja": "試験",
+   "en": "test",
+   "also": [
+    "テスト"
+   ]
+  },
+  {
+   "copy": "th.link",
+   "ja": "接続先",
+   "en": "endpoint"
+  },
+  {
+   "copy": "th.voice",
+   "ja": "知らせ",
+   "en": "notice"
+  },
+  {
+   "copy": "th.list",
+   "ja": "資料",
+   "en": "document"
+  },
+  {
+   "copy": "th.tune",
+   "ja": "設定",
+   "en": "setting"
+  },
+  {
+   "copy": "th.box",
+   "ja": "機械・PC",
+   "en": "machine"
+  },
+  {
+   "copy": "th.open",
+   "ja": "鍵",
+   "en": "key"
+  },
+  {
+   "copy": "th.copy",
+   "ja": "控えの値",
+   "en": "saved value",
+   "also": [
+    "控え"
+   ]
+  },
+  {
+   "copy": "th.bad",
+   "ja": "不具合",
+   "en": "defect",
+   "also": [
+    "バグ"
+   ]
+  },
+  {
+   "copy": "th.many",
+   "ja": "一覧",
+   "en": "list"
+  },
+  {
+   "copy": "ag.eye",
+   "ja": "確かめる人",
+   "en": "checker"
+  },
+  {
+   "copy": "ag.open",
+   "ja": "許す人",
+   "en": "approver"
+  },
+  {
+   "copy": "ag.many",
+   "ja": "みんな",
+   "en": "everyone"
+  },
+  {
+   "copy": "ag.voice",
+   "ja": "私",
+   "en": "I"
+  },
+  {
+   "copy": "ag.take",
+   "ja": "あなた",
+   "en": "you"
+  },
+  {
+   "copy": "pl.box",
+   "ja": "クラウド",
+   "en": "cloud"
+  },
+  {
+   "copy": "pl.voice",
+   "ja": "チャンネル",
+   "en": "channel"
+  },
+  {
+   "copy": "pl.eye",
+   "ja": "見張る場所",
+   "en": "watch post"
+  },
+  {
+   "copy": "pl.list",
+   "ja": "置き場",
+   "en": "storage"
+  },
+  {
+   "copy": "tm.none",
+   "ja": "時刻",
+   "en": "time"
+  },
+  {
+   "copy": "tm.halt",
+   "ja": "期限",
+   "en": "deadline"
+  },
+  {
+   "copy": "tm.loop",
+   "ja": "定期",
+   "en": "schedule"
+  },
+  {
+   "copy": "tm.rise",
+   "ja": "始まり",
+   "en": "start"
+  },
+  {
+   "copy": "qu.fit",
+   "ja": "正しい",
+   "en": "correct",
+   "conj": "adj"
+  },
+  {
+   "copy": "qu.bad",
+   "ja": "壊れている",
+   "en": "broken",
+   "conj": "ichidan"
+  },
+  {
+   "copy": "qu.many",
+   "ja": "多い",
+   "en": "many",
+   "conj": "adj",
+   "un": {
+    "ja": "少ない",
+    "en": "few",
+    "conj": "adj"
+   }
+  },
+  {
+   "copy": "qu.rise",
+   "ja": "高い",
+   "en": "high",
+   "conj": "adj",
+   "un": {
+    "ja": "低い",
+    "en": "low",
+    "conj": "adj"
+   }
+  },
+  {
+   "copy": "tm.eye",
+   "ja": "今",
+   "en": "now",
+   "card": 2,
+   "note": "◎ 目：見る時 → いま見ている時"
+  },
+  {
+   "copy": "qu.box",
+   "ja": "気持ち",
+   "en": "feeling",
+   "conj": "na",
+   "card": 6,
+   "note": "⬭ 箱：中にある様子 → 内側の様子"
+  },
+  {
+   "copy": "ag.life",
+   "ja": "人間",
+   "en": "human",
+   "card": 1,
+   "note": "○ 生：生きる人 → 生きている主体"
+  },
+  {
+   "copy": "th.link+loop",
+   "ja": "原因",
+   "en": "cause",
+   "card": 3,
+   "note": "□ 結 ＋ 回：つながりを戻った先"
+  },
+  {
+   "copy": "th.voice+take",
+   "ja": "依頼",
+   "en": "request",
+   "label": "依頼（お願い）",
+   "card": 4,
+   "note": "□ 声 ＋ 受：受けてほしい知らせ",
+   "also": [
+    "リクエスト"
+   ]
+  },
+  {
+   "copy": "th.voice+loop",
+   "ja": "返事",
+   "en": "reply",
+   "card": 5,
+   "note": "□ 声 ＋ 回：戻ってくる知らせ"
+  },
+  {
+   "copy": "qu.fit+box",
+   "ja": "うれしい",
+   "en": "glad",
+   "conj": "adj",
+   "card": 7,
+   "note": "⬭ 合 ＋ 箱：内側が合っている"
+  },
+  {
+   "copy": "qu.bad+box",
+   "ja": "困っている",
+   "en": "troubled",
+   "conj": "ichidan",
+   "card": 8,
+   "note": "⬭ 否 ＋ 箱：内側がうまくいかない"
+  },
+  {
+   "copy": "ac.eye+list",
+   "ja": "学ぶ",
+   "en": "learn",
+   "conj": "godan",
+   "card": 9,
+   "note": "▷ 目 ＋ 並：見て書きとめる"
+  },
+  {
+   "copy": "ac.halt+take",
+   "ja": "待つ",
+   "en": "wait",
+   "conj": "godan",
+   "card": 10,
+   "note": "▷ 止 ＋ 受：止まって受ける"
+  },
+  {
+   "copy": "ac.halt+fit",
+   "ja": "終える",
+   "en": "finish",
+   "conj": "ichidan",
+   "card": 11,
+   "note": "▷ 止 ＋ 合：うまく止める",
+   "also": [
+    "完了する",
+    "完了"
+   ]
+  },
+  {
+   "copy": "ag.link+voice",
+   "ja": "仲間",
+   "en": "teammate",
+   "card": 12,
+   "note": "○ 結 ＋ 声：つながりの中で声をかけ合う相手（Muse の案）"
+  },
+  {
+   "copy": "th.rise+voice",
+   "ja": "答え",
+   "en": "answer",
+   "card": 13,
+   "note": "□ 上 ＋ 声：問いに出したもの（Muse の案）"
+  },
+  {
+   "copy": "th.fit+voice",
+   "ja": "約束",
+   "en": "promise",
+   "card": 14,
+   "note": "□ 合 ＋ 声：声を合わせて決めたもの（Muse の案）"
+  },
+  {
+   "copy": "ag.loop+take",
+   "ja": "当番",
+   "en": "person on duty",
+   "card": 15,
+   "note": "○ 回 ＋ 受：順番が回ってきて受け持つ人"
+  },
+  {
+   "copy": "pl.many+voice",
+   "ja": "会議室",
+   "en": "meeting room",
+   "card": 16,
+   "note": "⬡ 多 ＋ 声：集まって声を交わす場所（⬡声 チャンネルとは別）"
+  },
+  {
+   "copy": "th.list+copy",
+   "ja": "記録",
+   "en": "record",
+   "card": 17,
+   "note": "□ 並 ＋ 写：書き写して残したもの（第2段・2026-12-11）"
+  },
+  {
+   "copy": "th.eye+list",
+   "ja": "画面",
+   "en": "screen",
+   "card": 18,
+   "note": "□ 目 ＋ 並：見るために並べたもの（第2段）"
+  },
+  {
+   "copy": "ac.rise+open",
+   "ja": "公開する",
+   "en": "publish",
+   "conj": "suru",
+   "card": 19,
+   "note": "▷ 上 ＋ 開：開いて外に出す。▷上「本番に出す」はデプロイ、こちらはだれでも見られるようにすること（第2段）",
+   "also": [
+    "公開"
+   ]
+  },
+  {
+   "copy": "ac.halt+swap",
+   "ja": "決める",
+   "en": "decide",
+   "conj": "ichidan",
+   "card": 20,
+   "note": "▷ 止 ＋ 換：もう変えないようにする（第2段）",
+   "also": [
+    "決定する",
+    "決定"
+   ]
+  },
+  {
+   "copy": "th.fit+list",
+   "ja": "決まり",
+   "en": "rule",
+   "card": 21,
+   "note": "□ 合 ＋ 並：合わせるために書いたもの（第2段）"
+  },
+  {
+   "copy": "th.voice+copy",
+   "ja": "名前",
+   "en": "name",
+   "card": 22,
+   "note": "□ 声 ＋ 写：呼ぶたびに同じ声で写すもの（第2段）"
+  },
+  {
+   "copy": "ac.tune+rise",
+   "ja": "作る",
+   "en": "make",
+   "conj": "godan",
+   "card": 23,
+   "note": "▷ 調 ＋ 上：調えて出す（第2段）",
+   "also": [
+    "実装する",
+    "実装",
+    "作成する",
+    "作成"
+   ]
+  },
+  {
+   "copy": "pl.tune+life",
+   "ja": "環境",
+   "en": "environment",
+   "card": 24,
+   "note": "⬡ 調 ＋ 生：動くように調えた場所（お試し環境・作業環境。第2段）"
+  },
+  {
+   "copy": "th.copy+swap",
+   "ja": "版",
+   "en": "version",
+   "card": 25,
+   "note": "□ 写 ＋ 換：写して変えたもの（第2段）"
+  },
+  {
+   "copy": "th.halt+rise",
+   "ja": "上限",
+   "en": "upper limit",
+   "card": 26,
+   "note": "□ 止 ＋ 上：高いところで止めるもの（第2段）"
+  },
+  {
+   "copy": "th.rise+link",
+   "ja": "結果",
+   "en": "result",
+   "card": 27,
+   "note": "□ 上 ＋ 結：つながって出てきたもの（原因 □結＋回 の先。第2段）"
+  },
+  {
+   "copy": "ac.life+rise",
+   "ja": "起動する",
+   "en": "start up",
+   "conj": "suru",
+   "card": 28,
+   "note": "▷ 生 ＋ 上：生かして出す。止める ▷止 の反対（第2段）",
+   "also": [
+    "起動"
+   ]
+  },
+  {
+   "copy": "th.voice+list",
+   "ja": "発言",
+   "en": "message",
+   "card": 29,
+   "note": "□ 声 ＋ 並：伝えるために書いたもの（@ai の1つの発言。第2段）"
+  },
+  {
+   "copy": "qu.life+rise",
+   "ja": "新しい",
+   "en": "new",
+   "conj": "adj",
+   "un": {
+    "ja": "古い",
+    "en": "old",
+    "conj": "adj"
+   },
+   "card": 30,
+   "note": "⬭ 生 ＋ 上：生まれて出てきた様子（第2段）"
+  },
+  {
+   "copy": "ac.link+rise",
+   "ja": "送る",
+   "en": "send",
+   "conj": "godan",
+   "card": 31,
+   "note": "▷ 結 ＋ 上：つないで出す。知らせる ▷声 は伝えること、こちらはものを届けること（第2段）",
+   "also": [
+    "送信する",
+    "送信",
+    "push",
+    "プッシュ"
+   ]
+  },
+  {
+   "copy": "ac.fit+eye",
+   "ja": "選ぶ",
+   "en": "choose",
+   "conj": "godan",
+   "card": 32,
+   "note": "▷ 合 ＋ 目：見て合うものを取る（決める ▷止＋換 の前。第2段）",
+   "also": [
+    "選択する",
+    "選択"
+   ]
+  },
+  {
+   "copy": "th.list+box",
+   "ja": "ファイル",
+   "en": "file",
+   "card": 33,
+   "note": "□ 並 ＋ 箱：書いてしまってあるもの（第2段）"
+  },
+  {
+   "copy": "ac.bad+fit",
+   "ja": "直す",
+   "en": "fix",
+   "conj": "godan",
+   "also": [
+    "修正する",
+    "修正",
+    "直し"
+   ],
+   "note": "▷ 否 ＋ 合：だめなものを合わせる（第2段の第2弾）"
+  },
+  {
+   "copy": "ac.link+fit",
+   "ja": "マージする",
+   "en": "merge",
+   "conj": "suru",
+   "also": [
+    "マージ"
+   ],
+   "note": "▷ 結 ＋ 合：つないで合わせる（第2弾）"
+  },
+  {
+   "copy": "ac.eye+take",
+   "ja": "読む",
+   "en": "read",
+   "conj": "godan",
+   "note": "▷ 目 ＋ 受：見て受け取る（第2弾）"
+  },
+  {
+   "copy": "ac.eye+rise",
+   "ja": "試す",
+   "en": "try",
+   "conj": "godan",
+   "also": [
+    "試し"
+   ],
+   "note": "▷ 目 ＋ 上：出してみて見る（第2弾）"
+  },
+  {
+   "copy": "ac.many+rise",
+   "ja": "足す",
+   "en": "add",
+   "conj": "godan",
+   "also": [
+    "追加する",
+    "追加"
+   ],
+   "note": "▷ 多 ＋ 上：増やして出す（第2弾）"
+  },
+  {
+   "copy": "ac.voice+take",
+   "ja": "頼む",
+   "en": "ask for",
+   "conj": "godan",
+   "also": [
+    "依頼する"
+   ],
+   "note": "▷ 声 ＋ 受：依頼（□声＋受）の動き（第2弾）"
+  },
+  {
+   "copy": "ac.rise+loop",
+   "ja": "進める",
+   "en": "proceed",
+   "conj": "ichidan",
+   "note": "▷ 上 ＋ 回：くり返し前へ出す（第2弾）"
+  },
+  {
+   "copy": "ac.eye+loop",
+   "ja": "見回る",
+   "en": "patrol",
+   "conj": "godan",
+   "also": [
+    "見回り"
+   ],
+   "note": "▷ 目 ＋ 回：くり返し見る（定期 ◎回 と同じ画。第2弾）"
+  },
+  {
+   "copy": "ac.many+tune",
+   "ja": "組み立てる",
+   "en": "build",
+   "conj": "ichidan",
+   "also": [
+    "ビルドする",
+    "ビルド",
+    "組み立て"
+   ],
+   "note": "▷ 多 ＋ 調：集めて調える（第2弾）"
+  },
+  {
+   "copy": "pl.rise",
+   "ja": "本番",
+   "en": "production",
+   "note": "⬡ 上：出す場所（第2弾）"
+  },
+  {
+   "copy": "pl.life+box",
+   "ja": "手元",
+   "en": "local machine",
+   "also": [
+    "ローカル"
+   ],
+   "note": "⬡ 生 ＋ 箱：自分のいる機械（第2弾）"
+  },
+  {
+   "copy": "pl.list+copy",
+   "ja": "リポジトリ",
+   "en": "repository",
+   "note": "⬡ 並 ＋ 写：記録の置き場（第2弾）"
+  },
+  {
+   "copy": "th.copy+halt",
+   "ja": "コミット",
+   "en": "commit",
+   "note": "□ 写 ＋ 止：止めて残した写し（第2弾）"
+  },
+  {
+   "copy": "th.swap+take",
+   "ja": "PR",
+   "en": "pull request",
+   "also": [
+    "プルリクエスト"
+   ],
+   "note": "□ 換 ＋ 受：受けてほしい変更（第2弾）"
+  },
+  {
+   "copy": "th.bad+take",
+   "ja": "Issue",
+   "en": "issue",
+   "also": [
+    "イシュー"
+   ],
+   "note": "□ 否 ＋ 受：受け持つ不具合。読みは「課題」にしない（progress の状態「課題あり」と取り違えない。第2弾）"
+  },
+  {
+   "copy": "th.take",
+   "ja": "タスク",
+   "en": "task",
+   "note": "□ 受：対応するもの（第2弾）"
+  },
+  {
+   "copy": "th.open+take",
+   "ja": "権限",
+   "en": "permission",
+   "note": "□ 開 ＋ 受：受け取った許し（第2弾）"
+  },
+  {
+   "copy": "th.voice+open",
+   "ja": "提案",
+   "en": "proposal",
+   "also": [
+    "案"
+   ],
+   "note": "□ 声 ＋ 開：開いて出す知らせ（第2弾）"
+  },
+  {
+   "copy": "th.life+loop",
+   "ja": "常駐",
+   "en": "resident service",
+   "note": "□ 生 ＋ 回：動き続けるもの（第2弾）"
+  },
+  {
+   "copy": "th.tune+list",
+   "ja": "設計",
+   "en": "design",
+   "note": "□ 調 ＋ 並：調えて書いたもの（第2弾）"
+  },
+  {
+   "copy": "tm.voice",
+   "ja": "セッション",
+   "en": "session",
+   "note": "◎ 声：伝える時（ひと続きの会話。第2弾）"
+  },
+  {
+   "copy": "tm.list",
+   "ja": "予定",
+   "en": "planned time",
+   "note": "◎ 並：書いてある時（第2弾）"
+  },
+  {
+   "copy": "qu.halt+fit",
+   "ja": "済み",
+   "en": "done",
+   "conj": "fixed",
+   "note": "⬭ 止 ＋ 合：終えた様子（終える ▷止＋合 と同じ画。第2弾）"
+  },
+  {
+   "copy": "ac.part",
+   "ja": "分ける",
+   "en": "split",
+   "conj": "ichidan",
+   "also": [
+    "分割する",
+    "分割"
+   ],
+   "note": "▷ 分：分かれ道（N8）"
+  },
+  {
+   "copy": "th.part",
+   "ja": "項目",
+   "en": "item",
+   "note": "□ 分：分けたもの（N8）"
+  },
+  {
+   "copy": "pl.part",
+   "ja": "枝",
+   "en": "branch",
+   "also": [
+    "ブランチ"
+   ],
+   "note": "⬡ 分：分かれた場所（N8）"
+  },
+  {
+   "copy": "th.part+halt",
+   "ja": "残り",
+   "en": "remainder",
+   "note": "□ 分 ＋ 止：分けて止まったままのもの（N8）"
+  },
+  {
+   "copy": "th.loop+voice",
+   "ja": "理由",
+   "en": "reason",
+   "also": [
+    "わけ"
+   ],
+   "note": "□ 回 ＋ 声：伝えたことに戻ってくるわけ（2026-12-19 登録。提案 40。2026-12-22 に言い換えから「訳」を外した＝やく と わけ の2つの読みがあり、「英語の訳」が「英語の理由」になるため。公開 Issue #99）"
+  },
+  {
+   "copy": "ac.many+voice",
+   "ja": "質問する",
+   "en": "ask a question",
+   "conj": "suru",
+   "also": [
+    "質問"
+   ],
+   "note": "▷ 多 ＋ 声（2026-12-19 登録。提案 39）"
+  },
+  {
+   "copy": "th.fit+many",
+   "ja": "得点",
+   "en": "score",
+   "also": [
+    "スコア"
+   ],
+   "note": "□ 合 ＋ 多：合った分を集めたもの（2026-12-26 登録。公開 Issue #42）"
+  },
+  {
+   "copy": "th.list+rise",
+   "ja": "順位",
+   "en": "rank",
+   "note": "□ 並 ＋ 上：上から並べたもの（2026-12-26 登録。公開 Issue #42）"
+  },
+  {
+   "copy": "th.part+swap",
+   "ja": "差",
+   "en": "difference",
+   "note": "□ 分 ＋ 換：変わった分。数の than: が付くのはこの語だけ（2026-12-26 登録。公開 Issue #42）"
+  },
+  {
+   "copy": "pl.box+fit",
+   "ja": "中",
+   "en": "inside",
+   "also": [
+    "内側"
+   ],
+   "note": "⬡ 箱 ＋ 合：箱に収まる所（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.box+open",
+   "ja": "外",
+   "en": "outside",
+   "also": [
+    "外側"
+   ],
+   "note": "⬡ 箱 ＋ 開：箱を開けて出た所（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.box+rise",
+   "ja": "上",
+   "en": "top",
+   "note": "⬡ 箱 ＋ 上：箱の高い所（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.box+halt",
+   "ja": "下",
+   "en": "bottom",
+   "note": "⬡ 箱 ＋ 止：落ちた物が止まる所（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.box+eye",
+   "ja": "前",
+   "en": "front",
+   "note": "⬡ 箱 ＋ 目：箱の、目に見える側（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.box+loop",
+   "ja": "後ろ",
+   "en": "back",
+   "note": "⬡ 箱 ＋ 回：箱を回り込んだ側（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.box+link",
+   "ja": "横",
+   "en": "side",
+   "note": "⬡ 箱 ＋ 結：隣とつながる側（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.box+take",
+   "ja": "奥",
+   "en": "far end",
+   "note": "⬡ 箱 ＋ 受：入った物を受け止める、いちばん先の所（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.box+swap",
+   "ja": "裏側",
+   "en": "reverse side",
+   "also": [
+    "裏"
+   ],
+   "note": "⬡ 箱 ＋ 換：ひっくり返した側（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "pl.fit",
+   "ja": "位置",
+   "en": "position",
+   "note": "⬡ 合：ぴったり合う1つの所（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "th.eye+link",
+   "ja": "向き",
+   "en": "direction",
+   "also": [
+    "方向"
+   ],
+   "note": "□ 目 ＋ 結：目の先がつながる方（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "th.rise+loop",
+   "ja": "速さ",
+   "en": "speed",
+   "also": [
+    "速度"
+   ],
+   "note": "□ 上 ＋ 回：どんどん進む度合い（速い ⬭上＋回 と同じ画）（2026-12-26 登録。公開 Issue #54）"
+  },
+  {
+   "copy": "th.life+many",
+   "ja": "体力",
+   "en": "health",
+   "dict": "game",
+   "also": [
+    "HP"
+   ],
+   "note": "□ 生 ＋ 多：生きる力の量（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "ag.bad+link",
+   "ja": "敵",
+   "en": "enemy",
+   "dict": "game",
+   "note": "○ 否 ＋ 結：つながりが悪い相手（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "ac.rise+take",
+   "ja": "勝つ",
+   "en": "win",
+   "conj": "godan",
+   "dict": "game",
+   "also": [
+    "勝利"
+   ],
+   "note": "▷ 上 ＋ 受：上を取る（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "ac.bad+rise",
+   "ja": "負ける",
+   "en": "lose",
+   "conj": "ichidan",
+   "dict": "game",
+   "also": [
+    "敗北"
+   ],
+   "note": "▷ 否 ＋ 上：上を取れない（勝つ ▷上＋受 と「上」が同じ）（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "ac.box+rise",
+   "ja": "出撃する",
+   "en": "sortie",
+   "conj": "suru",
+   "dict": "game",
+   "also": [
+    "出撃"
+   ],
+   "note": "▷ 箱 ＋ 上：基地から出る（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "ac.loop+life",
+   "ja": "復帰する",
+   "en": "respawn",
+   "conj": "suru",
+   "dict": "game",
+   "also": [
+    "復帰"
+   ],
+   "note": "▷ 回 ＋ 生：また生きて戻る（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "ac.take+fit",
+   "ja": "確保する",
+   "en": "secure",
+   "conj": "suru",
+   "dict": "game",
+   "also": [
+    "確保"
+   ],
+   "note": "▷ 受 ＋ 合：取って自分のものにする（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "ac.loop+swap",
+   "ja": "旋回する",
+   "en": "turn",
+   "conj": "suru",
+   "dict": "game",
+   "also": [
+    "旋回"
+   ],
+   "note": "▷ 回 ＋ 換：回って向きを変える（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "ac.rise+halt",
+   "ja": "跳躍する",
+   "en": "jump",
+   "conj": "suru",
+   "dict": "game",
+   "also": [
+    "跳躍"
+   ],
+   "note": "▷ 上 ＋ 止：上がって降り立つ（2026-12-26 登録。公開 Issue #54・#83）"
+  },
+  {
+   "copy": "qu.link+take",
+   "ja": "近い",
+   "en": "near",
+   "conj": "adj",
+   "un": {
+    "ja": "遠い",
+    "en": "far",
+    "conj": "adj"
+   },
+   "note": "⬭ 結 ＋ 受：つないで受け取れる所にある様子（2026-12-26 登録。公開 Issue #50）"
+  },
+  {
+   "copy": "qu.rise+loop",
+   "ja": "速い",
+   "en": "fast",
+   "conj": "adj",
+   "un": {
+    "ja": "遅い",
+    "en": "slow",
+    "conj": "adj"
+   },
+   "note": "⬭ 上 ＋ 回：どんどん進む様子（進める ▷上＋回 と同じ画）。時刻が前の「早い」は別の意味なので言い換えに入れない（2026-12-26 登録。公開 Issue #50）"
+  },
+  {
+   "copy": "qu.box+many",
+   "ja": "大きい",
+   "en": "large",
+   "conj": "adj",
+   "un": {
+    "ja": "小さい",
+    "en": "small",
+    "conj": "adj"
+   },
+   "note": "⬭ 箱 ＋ 多：たくさん入る様子（2026-12-26 登録。公開 Issue #50）"
+  },
+  {
+   "copy": "qu.link+many",
+   "ja": "長い",
+   "en": "long",
+   "conj": "adj",
+   "un": {
+    "ja": "短い",
+    "en": "short",
+    "conj": "adj"
+   },
+   "note": "⬭ 結 ＋ 多：たくさんつないだ様子（2026-12-26 登録。公開 Issue #50）"
+  },
+  {
+   "copy": "qu.life+fit",
+   "ja": "暖かい",
+   "en": "warm",
+   "conj": "adj",
+   "un": {
+    "ja": "寒い",
+    "en": "cold",
+    "conj": "adj"
+   },
+   "note": "⬭ 生 ＋ 合：生き物に合う様子（2026-12-26 登録。公開 Issue #50）。「温かい」は近いが同じでないので、言い換えにしない（2026-12-30。公開 Issue #136）"
+  },
+  {
+   "copy": "ac.fit+rise",
+   "ja": "改善する",
+   "en": "improve",
+   "conj": "suru",
+   "also": [
+    "改善"
+   ],
+   "note": "▷ 合 ＋ 上：合い方を上げる（2026-12-29 登録。公開 Issue #49）"
+  },
+  {
+   "copy": "th.swap",
+   "ja": "変化",
+   "en": "alteration",
+   "also": [
+    "変わり"
+   ],
+   "note": "□ 換：変わったもの（2026-12-29 登録。公開 Issue #49）"
+  },
+  {
+   "copy": "qu.halt+bad",
+   "ja": "期限切れ",
+   "en": "expired",
+   "conj": "fixed",
+   "note": "⬭ 止 ＋ 否：終えないまま止まった様子（済み ⬭止＋合 の逆）（2026-12-29 登録。公開 Issue #49）"
+  },
+  {
+   "copy": "ac.take+life",
+   "ja": "使う",
+   "en": "use",
+   "conj": "godan",
+   "also": [
+    "使用する",
+    "使用"
+   ],
+   "note": "▷ 受 ＋ 生：受け取って生かす（2026-12-29 登録。公開 Issue #49）"
+  },
+  {
+   "copy": "th.voice+box",
+   "ja": "意味",
+   "en": "meaning",
+   "note": "□ 声 ＋ 箱：言葉の中にあるもの（2026-12-29 登録。公開 Issue #49）"
+  },
+  {
+   "copy": "th.list+part",
+   "ja": "文字",
+   "en": "character",
+   "note": "□ 並 ＋ 分：書いたものを分けた1つ（2026-12-29 登録。公開 Issue #49）"
+  },
+  {
+   "copy": "th.voice+life",
+   "ja": "声",
+   "en": "voice",
+   "note": "□ 声 ＋ 生：生き物が出す声（2026-12-29 登録。公開 Issue #49）"
+  },
+  {
+   "copy": "qu.copy",
+   "ja": "同じ",
+   "en": "same",
+   "conj": "na",
+   "note": "⬭ 写：写したように同じ様子。「違う」は作らず not( … ) で「同じではない」と書く（2026-12-26 登録。公開 Issue #50）"
+  },
+  {
+   "copy": "ac.life+box",
+   "ja": "有る",
+   "en": "exist",
+   "conj": "godan",
+   "note": "▷ 生 ＋ 箱：生きて中にある（2026-12-29 登録。公開 Issue #112）"
+  },
+  {
+   "copy": "ac.take+go",
+   "ja": "来る",
+   "en": "come",
+   "conj": "ichidan",
+   "note": "▷ 受 ＋ 移：移って受ける側へ（2026-12-29 登録。公開 Issue #112）"
+  },
+  {
+   "copy": "ac.box+go",
+   "ja": "入る",
+   "en": "enter",
+   "conj": "godan",
+   "note": "▷ 箱 ＋ 移：移って箱の中へ（2026-12-29 登録。公開 Issue #112）"
+  },
+  {
+   "copy": "ac.loop+go",
+   "ja": "戻る",
+   "en": "go back",
+   "conj": "godan",
+   "also": [
+    "帰る"
+   ],
+   "note": "▷ 回 ＋ 移：移って元の所へ（「帰る」もこの1つ）（2026-12-29 登録。公開 Issue #112）"
+  },
+  {
+   "copy": "ac.life+go",
+   "ja": "歩く",
+   "en": "walk",
+   "conj": "godan",
+   "note": "▷ 生 ＋ 移：生き物が移る（2026-12-29 登録。公開 Issue #112）"
+  },
+  {
+   "copy": "ac.halt+eye",
+   "ja": "消える",
+   "en": "disappear",
+   "conj": "ichidan",
+   "note": "▷ 止 ＋ 目：見えるのが止まる（2026-12-29 登録。公開 Issue #112）"
+  },
+  {
+   "copy": "ac.take+box",
+   "ja": "食べる",
+   "en": "eat",
+   "conj": "ichidan",
+   "note": "▷ 受 ＋ 箱：受けて中へ（2026-12-29 登録。公開 Issue #113）"
+  },
+  {
+   "copy": "ac.bad+voice",
+   "ja": "泣く",
+   "en": "cry",
+   "conj": "godan",
+   "note": "▷ 否 ＋ 声：だめな声（2026-12-29 登録。公開 Issue #113）"
+  },
+  {
+   "copy": "ac.rise+voice",
+   "ja": "叫ぶ",
+   "en": "shout",
+   "conj": "godan",
+   "note": "▷ 上 ＋ 声：高い声（2026-12-29 登録。公開 Issue #113）"
+  },
+  {
+   "copy": "ac.box+voice",
+   "ja": "聞こえる",
+   "en": "be heard",
+   "conj": "ichidan",
+   "note": "▷ 箱 ＋ 声：声が中へ（2026-12-29 登録。公開 Issue #113）"
+  },
+  {
+   "copy": "ac.list+box",
+   "ja": "塗る",
+   "en": "paint",
+   "conj": "godan",
+   "note": "▷ 並 ＋ 箱：面に並べる（2026-12-29 登録。公開 Issue #113）"
+  },
+  {
+   "copy": "ac.open+box",
+   "ja": "開ける",
+   "en": "open up",
+   "conj": "ichidan",
+   "note": "▷ 開 ＋ 箱：箱を開ける（2026-12-29 登録。公開 Issue #113）"
+  },
+  {
+   "copy": "ac.open+part",
+   "ja": "脱ぐ",
+   "en": "take off",
+   "conj": "godan",
+   "note": "▷ 開 ＋ 分：開けて分ける（2026-12-29 登録。公開 Issue #113）"
+  },
+  {
+   "copy": "ac.halt+box",
+   "ja": "置く",
+   "en": "place",
+   "conj": "godan",
+   "note": "▷ 止 ＋ 箱：入れて止める（2026-12-29 登録。公開 Issue #113）"
+  },
+  {
+   "copy": "pl.fit+eye",
+   "ja": "ここ",
+   "en": "here",
+   "note": "⬡ 合 ＋ 目：今見ている位置（2026-12-29 登録。公開 Issue #117）"
+  },
+  {
+   "copy": "tm.eye+rise",
+   "ja": "直ぐ",
+   "en": "right away",
+   "note": "◎ 目 ＋ 上：今から出る（2026-12-29 登録。公開 Issue #117）"
+  },
+  {
+   "copy": "tm.eye+link",
+   "ja": "次",
+   "en": "next",
+   "note": "◎ 目 ＋ 結：今につながる（2026-12-29 登録。公開 Issue #117）"
+  },
+  {
+   "copy": "qu.swap+bad",
+   "ja": "変な",
+   "en": "strange",
+   "conj": "na",
+   "also": [
+    "変"
+   ],
+   "note": "⬭ 換 ＋ 否：だめなほうへ変わった（2026-12-29 登録。公開 Issue #116）"
+  },
+  {
+   "copy": "qu.fit+rise",
+   "ja": "立派な",
+   "en": "splendid",
+   "conj": "na",
+   "also": [
+    "立派"
+   ],
+   "note": "⬭ 合 ＋ 上：合っていて高い（2026-12-29 登録。公開 Issue #116）"
+  },
+  {
+   "copy": "qu.voice+bad",
+   "ja": "危ない",
+   "en": "dangerous",
+   "conj": "adj",
+   "note": "⬭ 声 ＋ 否：だめだと知らせる（2026-12-29 登録。公開 Issue #116）"
+  }
+ ],
+ "names": [
+  {
+   "code": "Owner",
+   "kind": "ag",
+   "mark": "owner",
+   "ja": "オーナー",
+   "en": "Owner",
+   "actor": "owner"
+  },
+  {
+   "code": "Dots",
+   "kind": "ag",
+   "mark": "dots",
+   "ja": "Dots",
+   "en": "Dots",
+   "actor": "dots"
+  },
+  {
+   "code": "Muse",
+   "kind": "ag",
+   "mark": "muse",
+   "ja": "Muse",
+   "en": "Muse",
+   "actor": "muse"
+  },
+  {
+   "code": "Claude",
+   "kind": "ag",
+   "mark": "claude",
+   "ja": "Claude",
+   "en": "Claude",
+   "actor": "claude_code"
+  },
+  {
+   "code": "Duet",
+   "kind": "ag",
+   "mark": "duet",
+   "ja": "Duet",
+   "en": "Duet",
+   "actor": "duet",
+   "note": "Claude Duet（claude.ai のコネクタ progress /mcp から。2026-12-11 オーナー決定）"
+  },
+  {
+   "code": "Grok",
+   "kind": "ag",
+   "ja": "Grok",
+   "en": "Grok",
+   "actor": "grok",
+   "note": "GrokBot（コネクタ progress /mcp から。紋なし＝枠の中に「Grok」。2026-12-17 オーナー決定）"
+  },
+  {
+   "code": "Codex",
+   "kind": "ag",
+   "mark": "codex",
+   "ja": "Codex",
+   "en": "Codex"
+  },
+  {
+   "code": "EDA",
+   "kind": "pl",
+   "mark": "eda",
+   "ja": "EDA",
+   "en": "EDA"
+  },
+  {
+   "code": "Slack",
+   "kind": "pl",
+   "mark": "slack",
+   "ja": "Slack",
+   "en": "Slack"
+  },
+  {
+   "code": "jp",
+   "kind": "pl",
+   "mark": "jp",
+   "ja": "日本",
+   "en": "Japan"
+  },
+  {
+   "code": "ja",
+   "kind": "th",
+   "mark": "ja",
+   "ja": "日本語",
+   "en": "Japanese"
+  },
+  {
+   "code": "en",
+   "kind": "th",
+   "mark": "en",
+   "ja": "英語",
+   "en": "English"
+  },
+  {
+   "code": "ai",
+   "kind": "th",
+   "mark": "kgB",
+   "ja": "’AI",
+   "en": "'AI",
+   "label": "この言語（’AI）",
+   "note": "名前は記号（紋 K2）。人の言語での読みは1つに決めていない"
+  },
+  {
+   "code": "progress",
+   "kind": "pl",
+   "ja": "progress",
+   "en": "progress",
+   "note": "進捗ダッシュボード"
+  },
+  {
+   "code": "KAGARI",
+   "kind": "pl",
+   "ja": "KAGARI",
+   "en": "KAGARI"
+  },
+  {
+   "code": "GitHub",
+   "kind": "pl",
+   "ja": "GitHub",
+   "en": "GitHub"
+  },
+  {
+   "code": "Cloudflare",
+   "kind": "pl",
+   "ja": "Cloudflare",
+   "en": "Cloudflare"
+  },
+  {
+   "code": "Gmail",
+   "kind": "pl",
+   "ja": "Gmail",
+   "en": "Gmail"
+  },
+  {
+   "code": "D1",
+   "kind": "pl",
+   "ja": "D1",
+   "en": "D1",
+   "note": "Cloudflare のデータベース"
+  },
+  {
+   "code": "git",
+   "kind": "th",
+   "ja": "git",
+   "en": "git"
+  },
+  {
+   "code": "npm",
+   "kind": "th",
+   "ja": "npm",
+   "en": "npm"
+  },
+  {
+   "code": "wrangler",
+   "kind": "th",
+   "ja": "wrangler",
+   "en": "wrangler"
+  }
+ ],
+ "phrases": [
+  {
+   "ja": "見直す",
+   "copy": "re-ac.eye",
+   "also": [
+    "見直し"
+   ]
+  },
+  {
+   "ja": "戻す",
+   "copy": "un-ac.swap"
+  },
+  {
+   "ja": "消す",
+   "copy": "un-ac.tune+rise",
+   "also": [
+    "削除する",
+    "削除"
+   ]
+  },
+  {
+   "ja": "取り消す",
+   "copy": "un-ac.halt+swap"
+  },
+  {
+   "ja": "起動し直す",
+   "copy": "re-ac.life+rise",
+   "also": [
+    "再起動する",
+    "再起動"
+   ]
+  },
+  {
+   "ja": "組み立て直す",
+   "copy": "re-ac.many+tune"
+  },
+  {
+   "ja": "状態",
+   "copy": "qu"
+  },
+  {
+   "ja": "場所",
+   "copy": "pl"
+  }
+ ],
+ "cases": [
+  {
+   "code": "ag",
+   "ja": "〜が",
+   "en": "(agent)",
+   "ja_part": "が",
+   "en_prep": ""
+  },
+  {
+   "code": "th",
+   "ja": "〜を",
+   "en": "(object)",
+   "ja_part": "を",
+   "en_prep": ""
+  },
+  {
+   "code": "to",
+   "ja": "〜に・〜へ",
+   "en": "to",
+   "ja_part": "に",
+   "en_prep": "to"
+  },
+  {
+   "code": "from",
+   "ja": "〜から",
+   "en": "from",
+   "ja_part": "から",
+   "en_prep": "from"
+  },
+  {
+   "code": "at",
+   "ja": "〜で（場所）",
+   "en": "at",
+   "ja_part": "で",
+   "en_prep": "at"
+  },
+  {
+   "code": "t",
+   "ja": "〜に（時）",
+   "en": "at (time)",
+   "ja_part": "に",
+   "en_prep": "on"
+  },
+  {
+   "code": "by",
+   "ja": "〜までに",
+   "en": "by",
+   "ja_part": "までに",
+   "en_prep": "by"
+  },
+  {
+   "code": "until",
+   "ja": "〜まで（終える時刻）",
+   "en": "until (stop then, even if still going)",
+   "ja_part": "まで",
+   "en_prep": "until"
+  },
+  {
+   "code": "dur",
+   "ja": "〜のあいだ",
+   "en": "for",
+   "ja_part": "のあいだ",
+   "en_prep": "during"
+  },
+  {
+   "code": "took",
+   "ja": "〜かけて（終わるまでにかかった長さ）",
+   "en": "time taken to finish",
+   "ja_part": "かけて",
+   "en_prep": "taking"
+  },
+  {
+   "code": "on",
+   "ja": "〜について",
+   "en": "about",
+   "ja_part": "について",
+   "en_prep": "about"
+  },
+  {
+   "code": "n",
+   "ja": "〜件・〜個",
+   "en": "count",
+   "ja_part": "件",
+   "en_prep": "count"
+  },
+  {
+   "code": "times",
+   "ja": "〜回（動きの回数）",
+   "en": "how many times (actions only)",
+   "ja_part": "回",
+   "en_prep": ""
+  },
+  {
+   "code": "with",
+   "ja": "〜で（手段）",
+   "en": "with",
+   "ja_part": "を使って",
+   "en_prep": "with"
+  },
+  {
+   "code": "how",
+   "ja": "〜のやり方で（様子）",
+   "en": "how it was done",
+   "ja_part": "のやり方で",
+   "en_prep": "in the manner of"
+  },
+  {
+   "code": "for",
+   "ja": "〜のために",
+   "en": "for (purpose)",
+   "ja_part": "のために",
+   "en_prep": "for"
+  },
+  {
+   "code": "why",
+   "ja": "〜なので",
+   "en": "because",
+   "ja_part": "なので",
+   "en_prep": "because of"
+  },
+  {
+   "code": "as",
+   "ja": "〜と同じ",
+   "en": "as",
+   "ja_part": "と同じ",
+   "en_prep": "as"
+  },
+  {
+   "code": "is",
+   "ja": "〜は…です",
+   "en": "is",
+   "ja_part": "である",
+   "en_prep": "is"
+  },
+  {
+   "code": "than",
+   "ja": "〜より（比べる）",
+   "en": "than",
+   "ja_part": "より",
+   "en_prep": "than"
+  }
+ ],
+ "aspects": [
+  {
+   "code": "did",
+   "ja": "した",
+   "en": "past"
+  },
+  {
+   "code": "ing",
+   "ja": "している",
+   "en": "now"
+  },
+  {
+   "code": "plan",
+   "ja": "これから",
+   "en": "planned"
+  }
+ ],
+ "moods": [
+  {
+   "code": "must",
+   "ja": "しなければならない",
+   "en": "must"
+  },
+  {
+   "code": "can",
+   "ja": "できる",
+   "en": "can"
+  },
+  {
+   "code": "may",
+   "ja": "してよい",
+   "en": "may"
+  },
+  {
+   "code": "want",
+   "ja": "したい",
+   "en": "want to"
+  }
+ ],
+ "evidence": [
+  {
+   "code": "see",
+   "ja": "自分で見た",
+   "en": "seen"
+  },
+  {
+   "code": "test",
+   "ja": "試して確かめた",
+   "en": "tested"
+  },
+  {
+   "code": "doc",
+   "ja": "資料で読んだ",
+   "en": "read in a document"
+  },
+  {
+   "code": "hear",
+   "ja": "人から聞いた",
+   "en": "heard"
+  },
+  {
+   "code": "infer",
+   "ja": "推し量った",
+   "en": "inferred"
+  },
+  {
+   "code": "guess",
+   "ja": "見込み",
+   "en": "guess"
+  },
+  {
+   "code": "rule",
+   "ja": "決まり・決定",
+   "en": "rule"
+  }
+ ],
+ "acts": [
+  {
+   "code": "say",
+   "ja": "述べる",
+   "en": "state"
+  },
+  {
+   "code": "ask",
+   "ja": "尋ねる",
+   "en": "ask"
+  },
+  {
+   "code": "req",
+   "ja": "頼む",
+   "en": "request"
+  },
+  {
+   "code": "will",
+   "ja": "引き受ける",
+   "en": "commit"
+  },
+  {
+   "code": "ans",
+   "ja": "答える",
+   "en": "answer"
+  },
+  {
+   "code": "cxl",
+   "ja": "取り消す",
+   "en": "cancel"
+  },
+  {
+   "code": "def",
+   "ja": "語を定義する",
+   "en": "define"
+  },
+  {
+   "code": "feel",
+   "ja": "気持ちを表す",
+   "en": "express"
+  }
+ ],
+ "task": {
+  "about": "依頼の表とのつなぎ（progress の設計案 8.1。案）。req → 依頼を作る、will re:^n → ACK、cxl re:^n → CXL、say (終える th:^n) → DONE、say (できない th:^n why:…) → FAIL、say (待つ.ing th:^n why:…) → WAIT。why: の語は下の表で依頼の表の理由に移し、表にない語は ERR（そのほかのエラー）にする。発言の写しは依頼の履歴の一言に残す。",
+  "done": "ac.halt+fit",
+  "fail": "ac.bad",
+  "wait": "ac.halt+take",
+  "why": [
+   {
+    "copy": "ag.open",
+    "code": "AUTH"
+   },
+   {
+    "copy": "tm.halt",
+    "code": "TO"
+   },
+   {
+    "copy": "qu.many",
+    "code": "LIM"
+   },
+   {
+    "copy": "th.bad",
+    "code": "ERR"
+   }
+  ],
+  "why_default": "ERR"
+ }
+}

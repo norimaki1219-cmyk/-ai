@@ -1,0 +1,598 @@
+; 「注文の多い料理店」の写しの元。tools/build.mjs が読む。
+;   # 場面        場面の題（写しではない）
+;   @だれ         ここからの話し手
+;   > 原文        原文の1区切り（1字も変えない。続きの行も > で始める）
+;   写し          すぐ上の原文の写し。番号は付けない。前に「名札: 」を書くと ^{名札} で指せる
+; 箱のまとめ：写しの頭の「＋ 」は、すぐ上の写しと1つの箱にまとめて and( … )（どれも）にする。「→ 」は then( … )（それから）にする。
+;   1つの箱に3行まで。働き・宛先・出どころ・確かさが同じ行だけ。名札は ^{名札} で中の文（^番号.項目）を指す
+; 略記：'語' ＝ ja"語"／ME ＝ ag.voice／YOU ＝ ag.take／WE ＝ [ag.voice; ag.take]／REST ＝ sign"restaurant"／ORDER ＝ th.voice+take
+
+# 山奥
+@語り手
+> 　二人の若い紳士が、すっかりイギリスの兵隊のかたちをして、ぴかぴかする鉄砲をかついで、白熊のような犬を二疋つれて、だいぶ山奥の、木の葉のかさかさしたとこを、こんなことを云いながら、あるいておりました。
+say (ac.life+go.ing.did ag:(ag.life+fit of:(2 of:ag.life)) at:'山奥') !see %100
+＋ say (2 of:ag.life is:'若い') !see %100
+＋ say ('服装' of:(2 of:ag.life) is:('兵隊' of:'イギリス')) !see %100
+say ('担ぐ'.ing ag:(2 of:ag.life) th:(pic"gun" of:'ぴかぴか')) !see %100
+＋ say ('連れる'.ing ag:(2 of:ag.life) th:pic"dog" n:2) !see %100
+＋ say ('似る' ag:pic"dog" to:'白熊') !see %100
+say ('かさかさ'.ing ag:pic"leaf" at:'山奥') !see %100
+＋ say (ac.voice.ing ag:(2 of:ag.life) th:'以下') !see %100
+@紳士
+> 「ぜんたい、ここらの山は怪しからんね。鳥も獣も一疋も居やがらん。なんでも構わないから、早くタンタアーンと、やって見たいもんだなあ。」
+say (sign"mountain" is:'怪しからん') !see %90
+＋ say not('居る' ag:['鳥'; '獣']) !see %90
+feel ('撃つ'.plan ag:ME th:th t:tm.eye+rise)
+＋ feel (th"タンタアーン")
+> 「鹿の黄いろな横っ腹なんぞに、二三発お見舞もうしたら、ずいぶん痛快だろうねえ。くるくるまわって、それからどたっと倒れるだろうねえ。」
+say if('撃つ' ag:ME th:('横っ腹' of:(color"yellow" of:pic"deer")) n:~3; '痛快') !guess %80
+＋ say then('くるくる' ag:pic"deer"; '倒れる' ag:pic"deer") !guess %80
+@語り手
+> 　それはだいぶの山奥でした。案内してきた専門の鉄砲打ちも、ちょっとまごついて、どこかへ行ってしまったくらいの山奥でした。
+say ('そこ' is:'山奥') !see %100
+＋ say then('まごつく'.did ag:(ag.take+life of:'案内'); '行く'.did ag:ag.take+life to:pl) !see %100
+> 　それに、あんまり山が物凄いので、その白熊のような犬が、二疋いっしょにめまいを起こして、しばらく吠って、それから泡を吐いて死んでしまいました。
+say then('目まい' ag:pic"dog" n:2 why:(sign"mountain" is:'物凄い'); 'うなる'.did ag:pic"dog" dur:'しばらく'; '吐く'.did ag:pic"dog" th:'泡'; '死ぬ'.did ag:pic"dog") !see %100
+@はじめの紳士
+> 「じつにぼくは、二千四百円の損害だ」
+say ('損害' of:ME is:money"2400 JPY") !see %100
+@語り手
+> と一人の紳士が、その犬の眼ぶたを、ちょっとかえしてみて言いました。
+say then('めくる'.did ag:(ag.life+fit of:(1 of:ag.life)) th:('瞼' of:pic"dog"); ac.voice.did ag:(1 of:ag.life)) !see %100
+@もひとりの紳士
+> 「ぼくは二千八百円の損害だ。」
+say ('損害' of:ME is:money"2800 JPY") !see %100
+@語り手
+> と、もひとりが、くやしそうに、あたまをまげて言いました。
+say then('曲げる'.did ag:'もう一人' th:pic"head" why:('もう一人' is:'悔しい'); ac.voice.did ag:'もう一人') !see %100
+> 　はじめの紳士は、すこし顔いろを悪くして、じっと、もひとりの紳士の、顔つきを見ながら云いました。
+say ('顔色' of:(ag.life+fit of:'最初') is:'悪い') !see %100
+＋ say ('見詰める'.ing ag:(ag.life+fit of:'最初') th:('顔つき' of:'もう一人')) !see %100
+@はじめの紳士
+> 「ぼくはもう戻ろうとおもう。」
+say (ac.loop+go.plan ag:ME) !rule(ag.voice) %80
+@もひとりの紳士
+> 「さあ、ぼくもちょうど寒くはなったし腹は空いてきたし戻ろうとおもう。」
+say (ac.loop+go.plan ag:ME why:(and(tm.eye is:un-qu.life+fit; ME is:'空腹'))) !rule(ag.voice) %80
+@はじめの紳士
+> 「そいじゃ、これで切りあげよう。なあに戻りに、昨日の宿屋で、山鳥を拾円も買って帰ればいい。」
+req YOU ('切り上げる' ag:WE)
+→ req YOU then('買う' ag:WE th:'山鳥' at:('宿屋' of:'昨日') with:money"10 JPY"; ac.loop+go ag:WE)
+@もひとりの紳士
+> 「兎もでていたねえ。そうすれば結局おんなじこった。では帰ろうじゃないか」
+say (ac.life+box.did ag:'兎' at:'宿屋') !see %90
+say (th.rise+link is:qu.copy) !infer %80
+req YOU (ac.loop+go ag:WE)
+@語り手
+> 　ところがどうも困ったことは、どっちへ行けば戻れるのか、いっこうに見当がつかなくなっていました。
+say (qu.bad+box ag:(2 of:ag.life)) !see %100
+＋ say not('分かる' ag:(2 of:ag.life) th:('道' of:'帰り')) !see %100
+> 　風がどうと吹いてきて、草はざわざわ、木の葉はかさかさ、木はごとんごとんと鳴りました。
+say ('吹く'.did ag:pic"wind") !see %100
+＋ say and('ざわざわ'.did ag:pic"grass"; 'かさかさ'.did ag:pic"leaf"; 'ごとん' ag:pic"tree") !see %100
+@紳士
+> 「どうも腹が空いた。さっきから横っ腹が痛くてたまらないんだ。」
+say (ME is:'空腹') !see %100
+＋ say ('横っ腹' of:ME is:'痛い' from:'さっき') !see %100
+> 「ぼくもそうだ。もうあんまりあるきたくないな。」
+say (ME is:qu.copy) !see %100
+feel not(ac.life+go ag:ME)
+> 「あるきたくないよ。ああ困ったなあ、何かたべたいなあ。」
+feel not(ac.life+go ag:ME)
+＋ feel (qu.bad+box ag:ME)
+＋ feel (ac.take+box.plan ag:ME th:th)
+> 「喰べたいもんだなあ」
+feel (ac.take+box.plan ag:ME)
+@語り手
+> 　二人の紳士は、ざわざわ鳴るすすきの中で、こんなことを云いました。
+say (ac.voice.did ag:(2 of:ag.life) th:'以上' at:('すすき' of:'ざわざわ')) !see %100
+
+# 玄関
+@語り手
+> 　その時ふとうしろを見ますと、立派な一軒の西洋造りの家がありました。
+say ('見る'.did ag:(2 of:ag.life) th:pl.box+loop) !see %100
+＋ say (ac.life+box ag:(pic"house" of:'西洋') n:1 at:pl.box+loop) !see %100
+＋ say (pic"house" is:qu.fit+rise) !see %100
+> 　そして玄関には
+say (ac.life+box ag:'札' at:'玄関') !see %100
+@札
+> RESTAURANT
+> 西洋料理店
+s1: say (pl is:(REST of:'西洋料理')) !rule %100
+> WILDCAT HOUSE
+> 山猫軒
+s2: say (th.voice+copy of:pl is:[th"WILDCAT HOUSE"; th"山猫軒"]) !rule %100
+@語り手
+> という札がでていました。
+say (th.voice+list of:'札' is:[^{s1}; ^{s2}]) !see %100
+@紳士
+> 「君、ちょうどいい。ここはこれでなかなか開けてるんだ。入ろうじゃないか」
+feel ('ちょうどいい')
+say ('ひらける'.ing ag:pl.fit+eye) !infer %70
+req YOU (ac.box+go ag:WE to:REST)
+> 「おや、こんなとこにおかしいね。しかしとにかく何か食事ができるんだろう」
+feel ('おかしい' why:(ac.life+box ag:REST at:'山奥'))
+q1: ask ('食事'.can ag:WE at:REST)
+> 「もちろんできるさ。看板にそう書いてあるじゃないか」
+ans re:^{q1} yes !doc %100
+say (th.voice+list of:'看板' is:^{s1}) !see %100
+> 「はいろうじゃないか。ぼくはもう何か喰べたくて倒れそうなんだ。」
+req YOU (ac.box+go ag:WE to:REST)
+say ('倒れる'.plan ag:ME why:(ME is:'空腹')) !guess %80
+@語り手
+> 　二人は玄関に立ちました。玄関は白い瀬戸の煉瓦で組んで、実に立派なもんです。
+say ('立つ'.did ag:(2 of:ag.life) at:'玄関') !see %100
+＋ say (ac.many+tune.did th:'玄関' with:('煉瓦' of:('瀬戸物' of:color"white"))) !see %100
+＋ say ('玄関' is:qu.fit+rise) !see %100
+> 　そして硝子の開き戸がたって、そこに金文字でこう書いてありました。
+say (ac.life+box ag:(pic"door" of:pic"glass") at:'玄関') !see %100
+＋ say (th.list+part of:pic"door" is:color"gold") !see %100
+@戸の字
+> 「どなたもどうかお入りください。決してご遠慮はありません」
+req YOU (ac.box+go ag:ag.many to:REST)
+＋ d1: req YOU not('遠慮' ag:ag.many)
+@語り手
+> 　二人はそこで、ひどくよろこんで言いました。
+say (qu.fit+box ag:(2 of:ag.life) why:^{d1}) !see %100
+@紳士
+> 「こいつはどうだ、やっぱり世の中はうまくできてるねえ、きょう一日なんぎしたけれど、こんどはこんないいこともある。このうちは料理店だけれどもただでご馳走するんだぜ。」
+say ('世の中' is:'うまい') !see %90
+＋ say then('困る'.did ag:ME dur:'今日'; ac.life+box ag:'幸運') !see %90
+f1: say ('食事' of:REST is:'無料') !infer %90
+> 「どうもそうらしい。決してご遠慮はありませんというのはその意味だ。」
+say (^{f1} is:qu.fit) !infer %80
+＋ say (th.voice+box of:^{d1} is:^{f1}) !infer %80
+
+# 廊下
+@語り手
+> 　二人は戸を押して、なかへ入りました。そこはすぐ廊下になっていました。その硝子戸の裏側には、金文字でこうなっていました。
+say then('押す'.did ag:(2 of:ag.life) th:pic"door"; ac.box+go.did ag:(2 of:ag.life) to:pl.box+fit) !see %100
+＋ say (pl.box+fit is:pic"corridor") !see %100
+＋ say (th.list+part of:(pl.box+swap of:(pic"door" of:pic"glass")) is:color"gold") !see %100
+@戸の字
+> 「ことに肥ったお方や若いお方は、大歓迎いたします」
+d2: say ('大歓迎' ag:ME th:[ag.life of:'肥満'; ag.life of:'若い']) !rule %100
+@語り手
+> 　二人は大歓迎というので、もう大よろこびです。
+say (qu.fit+box ag:(2 of:ag.life) why:^{d2}) !see %100
+@紳士
+> 「君、ぼくらは大歓迎にあたっているのだ。」
+say ('大歓迎' ag:REST th:WE) !infer %90
+> 「ぼくらは両方兼ねてるから」
+say and(2 of:ag.life is:'肥満'; 2 of:ag.life is:'若い') !see %100
+@語り手
+> 　ずんずん廊下を進んで行きますと、こんどは水いろのペンキ塗りの扉がありました。
+say ('進む'.did ag:(2 of:ag.life) th:pic"corridor") !see %100
+＋ say (ac.life+box ag:(pic"door" of:('ペンキ' of:color"light-blue"))) !see %100
+@紳士
+> 「どうも変な家だ。どうしてこんなにたくさん戸があるのだろう。」
+say (pic"house" is:qu.swap+bad) !see %80
+q2: ask (pic"door" is:qu.many why:?)
+> 「これはロシア式だ。寒いとこや山の中はみんなこうさ。」
+ans re:^{q2} ('様式' of:pic"house" is:'ロシア') !infer %80
+say (pic"door" is:qu.many at:['寒冷地'; sign"mountain"]) !infer %80
+@語り手
+> 　そして二人はその扉をあけようとしますと、上に黄いろな字でこう書いてありました。
+say (ac.open+box.plan ag:(2 of:ag.life) th:pic"door") !see %100
+＋ say (th.list+part of:(pl.box+rise of:pic"door") is:color"yellow") !see %100
+@戸の字
+> 「当軒は注文の多い料理店ですからどうかそこはご承知ください」
+d3: say (ORDER of:REST is:qu.many) !rule %100
+req YOU ('承知' th:^{d3})
+@紳士
+> 「なかなかはやってるんだ。こんな山の中で。」
+p1: say ('流行る'.ing ag:REST at:sign"mountain") !infer %80
+> 「それあそうだ。見たまえ、東京の大きな料理屋だって大通りにはすくないだろう」
+say (^{p1} is:qu.fit) !infer %80
+say not(REST of:('大型' of:'東京') is:qu.many at:'大通り') !guess %70
+@語り手
+> 　二人は云いながら、その扉をあけました。するとその裏側に、
+say (ac.open+box.did ag:(2 of:ag.life) th:pic"door") !see %100
+＋ say (ac.life+box ag:th.list+part at:(pl.box+swap of:pic"door")) !see %100
+@戸の字
+> 「注文はずいぶん多いでしょうがどうか一々こらえて下さい。」
+say (ORDER is:qu.many) !rule %100
+d4: req YOU all(x:ORDER; '堪える' ag:YOU th:x)
+@紳士
+> 「これはぜんたいどういうんだ。」
+q3: ask (th.voice+box of:^{d4} is:?th)
+@語り手
+> ひとりの紳士は顔をしかめました。
+say ('しかめる'.did ag:(ag.life+fit of:(1 of:ag.life)) th:pic"face") !see %100
+@紳士
+> 「うん、これはきっと注文があまり多くて支度が手間取るけれどもごめん下さいと斯ういうことだ。」
+g1: ans re:^{q3} ('謝る' ag:REST to:WE why:('手間取る' ag:'支度' why:(ORDER is:qu.many))) !infer %80
+> 「そうだろう。早くどこか室の中にはいりたいもんだな。」
+say (^{g1} is:qu.fit) !infer %80
+feel (ac.box+go.plan ag:ME to:pic"room" t:tm.eye+rise)
+> 「そしてテーブルに座りたいもんだな。」
+feel ('座る'.plan ag:ME to:'テーブル')
+
+# 髪と泥
+@語り手
+> 　ところがどうもうるさいことは、また扉が一つありました。そしてそのわきに鏡がかかって、その下には長い柄のついたブラシが置いてあったのです。
+say (ac.life+box ag:(pic"door" of:tm.eye+link) n:1) !see %100
+＋ say (pic"door" is:'うるさい') !see %100
+say (ac.life+box ag:'鏡' at:(pl.box+link of:pic"door")) !see %100
+＋ say (ac.life+box ag:pic"brush" at:(pl.box+halt of:'鏡')) !see %100
+＋ say ('柄' of:pic"brush" is:qu.link+many) !see %100
+> 　扉には赤い字で、
+say (th.list+part of:pic"door" is:color"red") !see %100
+@戸の字
+> 「お客さまがた、ここで髪をきちんとして、それからはきもの
+> 　の泥を落してください。」
+d5: req YOU then('整える' th:'髪' at:pl.fit+eye; '落とす' th:('泥' of:'履物'))
+@語り手
+> と書いてありました。
+say (th.voice+list of:pic"door" is:^{d5}) !see %100
+@紳士
+> 「これはどうも尤もだ。僕もさっき玄関で、山のなかだとおもって見くびったんだよ」
+say (^{d5} is:'尤も') !see %90
+say ('見くびる'.did ag:ME th:REST at:'玄関' why:(pl.fit+eye is:sign"mountain")) !see %100
+> 「作法の厳しい家だ。きっとよほど偉い人たちが、たびたび来るんだ。」
+say ('作法' of:pic"house" is:'厳しい') !infer %80
+＋ say (ac.take+go ag:ag.fit+rise to:pic"house" t:'度々') !infer %80
+@語り手
+> 　そこで二人は、きれいに髪をけずって、靴の泥を落しました。
+say then('整える'.did ag:(2 of:ag.life) th:'髪'; '落とす'.did ag:(2 of:ag.life) th:('泥' of:pic"shoe")) !see %100
+> 　そしたら、どうです。ブラシを板の上に置くや否や、そいつがぼうっとかすんで無くなって、風がどうっと室の中に入ってきました。
+say then(ac.halt+box.did ag:(2 of:ag.life) th:pic"brush" to:'板'; '霞む'.did ag:pic"brush"; ac.halt+eye.did ag:pic"brush"; ac.box+go.did ag:pic"wind" to:pic"room") !see %100
+> 　二人はびっくりして、互によりそって、扉をがたんと開けて、次の室へ入って行きました。早く何か暖いものでもたべて、元気をつけて置かないと、もう途方もないことになってしまうと、二人とも思ったのでした。
+say then('驚く'.did ag:(2 of:ag.life); '寄り添う'.did ag:(2 of:ag.life); ac.open+box.did ag:(2 of:ag.life) th:pic"door"; ac.box+go.did ag:(2 of:ag.life) to:(pic"room" of:tm.eye+link)) !see %100
+＋ say ('思う'.did ag:(2 of:ag.life) th:(if(not(ac.take+box ag:(2 of:ag.life) th:(th of:qu.life+fit)); '大変'))) !see %100
+
+# 鉄砲・帽子・金物
+@語り手
+> 　扉の内側に、また変なことが書いてありました。
+say (th.list+part of:(pl.box+fit of:pic"door") is:qu.swap+bad) !see %100
+@戸の字
+> 「鉄砲と弾丸をここへ置いてください。」
+req YOU (ac.halt+box th:[pic"gun"; '弾丸'] to:pl.fit+eye)
+@語り手
+> 　見るとすぐ横に黒い台がありました。
+say (ac.life+box ag:('台' of:color"black") at:pl.box+link) !see %100
+@紳士
+> 「なるほど、鉄砲を持ってものを食うという法はない。」
+say not(and('持つ' th:pic"gun"; ac.take+box th:th)) !rule %90
+> 「いや、よほど偉いひとが始終来ているんだ。」
+say (ac.take+go ag:ag.fit+rise to:pl.fit+eye t:'始終') !infer %80
+@語り手
+> 　二人は鉄砲をはずし、帯皮を解いて、それを台の上に置きました。
+say then('外す'.did ag:(2 of:ag.life) th:pic"gun"; '解く'.did ag:(2 of:ag.life) th:'帯革'; ac.halt+box.did ag:(2 of:ag.life) th:[pic"gun"; '帯革'] to:'台') !see %100
+> 　また黒い扉がありました。
+say (ac.life+box ag:(pic"door" of:color"black")) !see %100
+@戸の字
+> 「どうか帽子と外套と靴をおとり下さい。」
+d6: req YOU (ac.open+part th:[pic"hat"; '外套'; pic"shoe"])
+@紳士
+> 「どうだ、とるか。」
+q4: ask (ac.open+part.plan ag:WE)
+> 「仕方ない、とろう。たしかによっぽどえらいひとなんだ。奥に来ているのは」
+ans re:^{q4} yes !rule(ag.voice) %100
+feel ('仕方ない')
+say (ac.take+go.ing ag:ag.fit+rise to:pl.box+take) !infer %90
+@語り手
+> 　二人は帽子とオーバーコートを釘にかけ、靴をぬいでぺたぺたあるいて扉の中にはいりました。
+say then('掛ける'.did ag:(2 of:ag.life) th:[pic"hat"; 'オーバーコート'] to:'釘'; ac.open+part.did ag:(2 of:ag.life) th:pic"shoe"; 'ぺたぺた' ag:(2 of:ag.life); ac.box+go.did ag:(2 of:ag.life) to:(pl.box+fit of:pic"door")) !see %100
+> 　扉の裏側には、
+say (ac.life+box ag:th.list+part at:(pl.box+swap of:pic"door")) !see %100
+@戸の字
+> 「ネクタイピン、カフスボタン、眼鏡、財布、その他金物類、
+> 　ことに尖ったものは、みんなここに置いてください」
+d7: req YOU (ac.halt+box th:['ネクタイピン'; 'カフスボタン'; '眼鏡'; pic"wallet"; '金物'; th of:'尖った'] to:pl.fit+eye)
+@語り手
+> と書いてありました。扉のすぐ横には黒塗りの立派な金庫も、ちゃんと口を開けて置いてありました。鍵まで添えてあったのです。
+say (th.voice+list of:pic"door" is:^{d7}) !see %100
+＋ say (ac.life+box ag:(pic"safe" of:color"black") at:(pl.box+link of:pic"door")) !see %100
+say (pic"safe" is:qu.fit+rise) !see %100
+＋ say ('開く'.ing ag:pic"safe") !see %100
+＋ say (ac.life+box ag:(th.open of:pic"safe")) !see %100
+@紳士
+> 「ははあ、何かの料理に電気をつかうと見えるね。金気のものはあぶない。ことに尖ったものはあぶないと斯う云うんだろう。」
+say (ac.take+life ag:REST th:'電気' for:pic"dish") !infer %70
+say ('金物' is:qu.voice+bad) !infer %80
+＋ g2: say (th of:'尖った' is:qu.voice+bad than:'金物') !infer %80
+> 「そうだろう。して見ると勘定は帰りにここで払うのだろうか。」
+say (^{g2} is:qu.fit) !infer %80
+q5: ask ('払う' ag:WE th:'勘定' at:pl.fit+eye t:'帰り')
+> 「どうもそうらしい。」
+ans re:^{q5} yes !infer %80
+> 「そうだ。きっと。」
+ans re:^{q5} yes !infer %90
+@語り手
+> 　二人はめがねをはずしたり、カフスボタンをとったり、みんな金庫のなかに入れて、ぱちんと錠をかけました。
+say then('外す'.did ag:(2 of:ag.life) th:['眼鏡'; 'カフスボタン']; '入れる'.did ag:(2 of:ag.life) th:'全部' to:pic"safe"; '閉める'.did ag:(2 of:ag.life) th:('錠' of:pic"safe")) !see %100
+
+# クリーム
+@語り手
+> 　すこし行きますとまた扉があって、その前に硝子の壺が一つありました。扉には斯う書いてありました。
+say (ac.life+box ag:(pic"door" of:tm.eye+link)) !see %100
+＋ say (ac.life+box ag:(pic"jar" of:pic"glass") n:1 at:(pl.box+eye of:pic"door")) !see %100
+＋ say (ac.life+box ag:th.list+part at:pic"door") !see %100
+@戸の字
+> 「壺のなかのクリームを顔や手足にすっかり塗ってください。」
+d8: req YOU (ac.list+box th:(pic"cream" of:pic"jar") to:[pic"face"; '手足'])
+@語り手
+> 　みるとたしかに壺のなかのものは牛乳のクリームでした。
+say ('中身' of:pic"jar" is:(pic"cream" of:'牛乳')) !see %100
+@紳士
+> 「クリームをぬれというのはどういうんだ。」
+q6: ask (th.voice+box of:^{d8} is:?th)
+> 「これはね、外がひじょうに寒いだろう。室のなかがあんまり暖いとひびがきれるから、その予防なんだ。どうも奥には、よほどえらいひとがきている。こんなとこで、案外ぼくらは、貴族とちかづきになるかも知れないよ。」
+ans re:^{q6} (^{d8} is:('予防' of:'ひび')) !infer %80
+say and(pl.box+open is:un-qu.life+fit; pic"room" is:qu.life+fit) !infer %90
+say (ac.take+go.ing ag:ag.fit+rise to:pl.box+take) !infer %80
+say ('知り合う'.can ag:WE to:'貴族') !guess %50
+@語り手
+> 　二人は壺のクリームを、顔に塗って手に塗ってそれから靴下をぬいで足に塗りました。それでもまだ残っていましたから、それは二人ともめいめいこっそり顔へ塗るふりをしながら喰べました。
+say then(ac.list+box.did ag:(2 of:ag.life) th:pic"cream" to:pic"face"; ac.list+box.did ag:(2 of:ag.life) th:pic"cream" to:'手'; ac.open+part.did ag:(2 of:ag.life) th:'靴下'; ac.list+box.did ag:(2 of:ag.life) th:pic"cream" to:'足') !see %100
+＋ say (ac.take+box.did ag:(2 of:ag.life) th:(th.part+halt of:pic"cream")) !see %100
+＋ say ('隠す'.did ag:(2 of:ag.life) th:(ac.take+box th:pic"cream") with:('ふり' of:ac.list+box)) !see %100
+> 　それから大急ぎで扉をあけますと、その裏側には、
+say then('急ぐ'.did ag:(2 of:ag.life); ac.open+box.did ag:(2 of:ag.life) th:pic"door") !see %100
+＋ say (ac.life+box ag:th.list+part at:(pl.box+swap of:pic"door")) !see %100
+@戸の字
+> 「クリームをよく塗りましたか、耳にもよく塗りましたか、」
+d9: ask (ac.list+box.did ag:YOU th:pic"cream")
+d10: ask (ac.list+box.did ag:YOU th:pic"cream" to:'耳')
+@語り手
+> と書いてあって、ちいさなクリームの壺がここにも置いてありました。
+say (th.voice+list of:pic"door" is:[^{d9}; ^{d10}]) !see %100
+＋ say (ac.life+box ag:(pic"jar" of:pic"cream") at:pl.fit+eye) !see %100
+＋ say (pic"jar" is:un-qu.box+many) !see %100
+@紳士
+> 「そうそう、ぼくは耳には塗らなかった。あぶなく耳にひびを切らすとこだった。ここの主人はじつに用意周到だね。」
+ans re:^{d10} no !see %100
+say ('耳' of:ME is:qu.voice+bad why:'ひび') !infer %80
+say ('主人' of:REST is:'用意周到') !infer %90
+> 「ああ、細かいとこまでよく気がつくよ。ところでぼくは早く何か喰べたいんだが、どうも斯うどこまでも廊下じゃ仕方ないね。」
+say ('気がつく' ag:'主人' on:'細部') !infer %90
+feel (ac.take+box.plan ag:ME th:th t:tm.eye+rise)
+＋ feel ('仕方ない' why:(pic"corridor" is:qu.link+many))
+
+# 香水
+@語り手
+> 　するとすぐその前に次の戸がありました。
+say (ac.life+box ag:(pic"door" of:tm.eye+link)) !see %100
+@戸の字
+> 「料理はもうすぐできます。
+> 　十五分とお待たせはいたしません。
+> 　すぐたべられます。
+> 　早くあなたの頭に瓶の中の香水をよく振りかけてください。」
+say ('できる' ag:pic"dish" t:'もうすぐ') !rule %100
+＋ say (ac.halt+take ag:YOU dur:<si"15 min") !rule %100
+＋ say (ac.take+box.can t:tm.eye+rise) !rule %100
+req YOU ('振り掛ける' th:(pic"perfume" of:pic"bottle") to:(pic"head" of:YOU) t:tm.eye+rise)
+@語り手
+> 　そして戸の前には金ピカの香水の瓶が置いてありました。
+say (ac.life+box ag:(pic"bottle" of:pic"perfume") at:(pl.box+eye of:pic"door")) !see %100
+＋ say (pic"bottle" is:color"gold") !see %100
+> 　二人はその香水を、頭へぱちゃぱちゃ振りかけました。
+say ('振り掛ける'.did ag:(2 of:ag.life) th:pic"perfume" to:pic"head") !see %100
+＋ say ('ぱちゃぱちゃ'.did ag:pic"perfume") !see %100
+> 　ところがその香水は、どうも酢のような匂がするのでした。
+say ('匂い' of:pic"perfume" is:pic"vinegar") !see %80
+@紳士
+> 「この香水はへんに酢くさい。どうしたんだろう。」
+say ('匂い' of:pic"perfume" is:pic"vinegar") !see %90
+q7: ask ('匂い' of:pic"perfume" is:qu.swap+bad why:?)
+> 「まちがえたんだ。下女が風邪でも引いてまちがえて入れたんだ。」
+ans re:^{q7} ('間違える'.did ag:ag.tune+box why:(ag.tune+box is:'風邪')) !guess %60
+say ('入れる'.did ag:ag.tune+box th:pic"vinegar" to:pic"bottle") !guess %60
+@語り手
+> 　二人は扉をあけて中にはいりました。
+say then(ac.open+box.did ag:(2 of:ag.life) th:pic"door"; ac.box+go.did ag:(2 of:ag.life) to:pl.box+fit) !see %100
+
+# 塩
+@語り手
+> 　扉の裏側には、大きな字で斯う書いてありました。
+say (th.list+part of:(pl.box+swap of:pic"door") is:qu.box+many) !see %100
+@戸の字
+> 「いろいろ注文が多くてうるさかったでしょう。お気の毒でした。
+> 　もうこれだけです。どうかからだ中に、壺の中の塩をたくさん
+> 　よくもみ込んでください。」
+r1: say (ORDER is:qu.many from:ME to:YOU) !rule %100
+r2: feel ('気の毒' to:YOU)
+say (th.part+halt of:ORDER is:1) !rule %100
+req YOU ('揉み込む' th:(pic"salt" of:pic"jar") to:('全身' of:YOU))
+@語り手
+> 　なるほど立派な青い瀬戸の塩壺は置いてありましたが、こんどというこんどは二人ともぎょっとしてお互にクリームをたくさん塗った顔を見合せました。
+say (ac.life+box ag:(pic"jar" of:pic"salt") at:pl.fit+eye) !see %100
+＋ say (pic"jar" is:('瀬戸物' of:color"blue")) !see %100
+＋ say then('驚く'.did ag:(2 of:ag.life); '見合わす'.did ag:(2 of:ag.life) th:(pic"face" of:pic"cream")) !see %100
+@紳士
+> 「どうもおかしいぜ。」
+w1: say (pl.fit+eye is:'おかしい') !infer %80
+> 「ぼくもおかしいとおもう。」
+say (^{w1} is:qu.fit) !infer %80
+> 「沢山の注文というのは、向うがこっちへ注文してるんだよ。」
+say (ac.voice+take.ing ag:REST to:WE) !infer %100
+> 「だからさ、西洋料理店というのは、ぼくの考えるところでは、西洋料理を、来た人にたべさせるのではなくて、来た人を西洋料理にして、食べてやる家とこういうことなんだ。これは、その、つ、つ、つ、つまり、ぼ、ぼ、ぼくらが……。」
+say not(ac.take+box ag:ag.go+take th:'西洋料理') !infer %100
+＋ say then(ac.swap ag:REST th:ag.go+take to:'西洋料理'; ac.take+box ag:REST th:ag.go+take) !infer %100
+feel (ME)
+@語り手
+> がたがたがたがた、ふるえだしてもうものが言えませんでした。
+say ('がたがた'.did ag:ag.life+fit) !see %100
+＋ say not('話す'.can ag:ag.life+fit) !see %100
+@紳士
+> 「その、ぼ、ぼくらが、……うわあ。」
+feel (ME)
+→ feel ('うわあ')
+@語り手
+> がたがたがたがたふるえだして、もうものが言えませんでした。
+say ('がたがた'.did ag:ag.life+fit) !see %100
+＋ say not('話す'.can ag:ag.life+fit) !see %100
+@紳士
+> 「遁げ……。」
+feel ('逃げる')
+@語り手
+> がたがたしながら一人の紳士はうしろの戸を押そうとしましたが、どうです、戸はもう一分も動きませんでした。
+say ('押す'.did ag:(ag.life+fit of:(1 of:ag.life)) th:(pic"door" of:pl.box+loop)) !see %100
+＋ say not('動く'.did ag:pic"door") !see %100
+
+# 鍵穴
+@語り手
+> 　奥の方にはまだ一枚扉があって、大きなかぎ穴が二つつき、銀いろのホークとナイフの形が切りだしてあって、
+say (ac.life+box ag:pic"door" n:1 at:pl.box+take) !see %100
+＋ say (ac.life+box ag:(pic"keyhole" of:pic"door") n:2) !see %100
+＋ say (pic"keyhole" is:qu.box+many) !see %100
+say (ac.life+box ag:('形' of:['フォーク'; 'ナイフ']) at:pic"door") !see %100
+＋ say ('形' is:color"silver") !see %100
+@戸の字
+> 「いや、わざわざご苦労です。
+> 　大へん結構にできました。
+> 　さあさあおなかにおはいりください。」
+e1: feel ('ご苦労様' to:YOU)
+e2: say ('出来上がり' of:YOU is:'結構') !rule %100
+e3: req YOU (ac.box+go to:[pl.box+fit; 'お腹'])
+@語り手
+> と書いてありました。おまけにかぎ穴からはきょろきょろ二つの青い眼玉がこっちをのぞいています。
+say (th.voice+list of:pic"door" is:[^{e1}; ^{e2}; ^{e3}]) !see %100
+＋ say (ac.life+box ag:('目玉' of:color"blue") n:2) !see %100
+＋ say ('覗く'.ing ag:'目玉' th:(2 of:ag.life) from:pic"keyhole") !see %100
+@紳士
+> 「うわあ。」
+feel ('うわあ')
+@語り手
+> がたがたがたがた。
+say ('がたがた'.ing ag:ag.life+fit) !see %100
+@紳士
+> 「うわあ。」
+feel ('うわあ')
+@語り手
+> がたがたがたがた。
+say ('がたがた'.ing ag:ag.life+fit) !see %100
+> 　ふたりは泣き出しました。
+say (ac.bad+voice.did ag:(2 of:ag.life)) !see %100
+> 　すると戸の中では、こそこそこんなことを云っています。
+say ('こそこそ'.ing ag:th.voice+life at:(pl.box+fit of:pic"door")) !see %100
+@戸の中の声
+> 「だめだよ。もう気がついたよ。塩をもみこまないようだよ。」
+feel ('駄目')
+v1: say ('気がつく'.did ag:ag.go+take) !see %90
+say not('揉み込む' ag:ag.go+take th:pic"salt") !see %80
+> 「あたりまえさ。親分の書きようがまずいんだ。あすこへ、いろいろ注文が多くてうるさかったでしょう、お気の毒でしたなんて、間抜けたことを書いたもんだ。」
+say (^{v1} is:'当たり前') !see %100
+＋ say ('文章' of:ag.rise+many is:'下手') !see %100
+＋ say (ac.list.did ag:ag.rise+many th:[^{r1}; ^{r2}]) !see %100
+say (ag.rise+many is:'間抜け') !see %90
+> 「どっちでもいいよ。どうせぼくらには、骨も分けて呉れやしないんだ。」
+feel ('どうでもいい')
+b1: say not(ac.part ag:ag.rise+many th:'骨' to:ME) !infer %90
+> 「それはそうだ。けれどももしここへあいつらがはいって来なかったら、それはぼくらの責任だぜ。」
+say (^{b1} is:qu.fit) !see %90
+say if(not(ac.box+go ag:ag.go+take to:pl.fit+eye); ac.life+box ag:('責任' of:ME)) !infer %90
+> 「呼ぼうか、呼ぼう。おい、お客さん方、早くいらっしゃい。いらっしゃい。いらっしゃい。お皿も洗ってありますし、菜っ葉ももうよく塩でもんで置きました。あとはあなたがたと、菜っ葉をうまくとりあわせて、まっ白なお皿にのせるだけです。はやくいらっしゃい。」
+c1: ask ('呼ぶ'.plan ag:WE th:ag.go+take)
+ans re:^{c1} yes !rule(ag.voice) %100
+req YOU (ac.take+go t:tm.eye+rise)
+＋ req YOU (ac.take+go)
+＋ req YOU (ac.take+go)
+say ('洗う'.did ag:ME th:'皿') !see %100
+＋ say ('揉む'.did ag:ME th:'菜っ葉' with:pic"salt") !see %100
+say then('合わせる'.plan th:[YOU; '菜っ葉']; '載せる'.plan to:('皿' of:color"white")) !rule %100
+req YOU (ac.take+go t:tm.eye+rise)
+> 「へい、いらっしゃい、いらっしゃい。それともサラドはお嫌いですか。そんならこれから火を起してフライにしてあげましょうか。とにかくはやくいらっしゃい。」
+req YOU (ac.take+go)
+＋ req YOU (ac.take+go)
+ask ('嫌い' ag:YOU th:'サラダ')
+ask then('起こす'.plan ag:ME th:'火'; ac.swap.plan ag:ME th:YOU to:'フライ')
+req YOU (ac.take+go t:tm.eye+rise)
+@語り手
+> 　二人はあんまり心を痛めたために、顔がまるでくしゃくしゃの紙屑のようになり、お互にその顔を見合せ、ぶるぶるふるえ、声もなく泣きました。
+say ('なる'.did ag:(pic"face" of:(2 of:ag.life)) to:('紙屑' of:'くしゃくしゃ') why:'心痛') !see %100
+＋ say then('見合わす'.did ag:(2 of:ag.life) th:pic"face"; '震える'.did ag:(2 of:ag.life); ac.bad+voice.did ag:(2 of:ag.life)) !see %100
+＋ say not(ac.life+box ag:th.voice+life) !see %100
+> 　中ではふっふっとわらってまた叫んでいます。
+say then('笑う'.did ag:th.voice+life at:pl.box+fit; ac.rise+voice.ing ag:th.voice+life at:pl.box+fit) !see %100
+@戸の中の声
+> 「いらっしゃい、いらっしゃい。そんなに泣いては折角のクリームが流れるじゃありませんか。へい、ただいま。じきもってまいります。さあ、早くいらっしゃい。」
+req YOU (ac.take+go)
+＋ req YOU (ac.take+go)
+say if(ac.bad+voice ag:YOU; '流れる' ag:pic"cream") !infer %90
+say ('運ぶ'.plan ag:ME th:pic"dish" to:ag.rise+many t:tm.eye+rise) !rule(ag.voice) %90
+req YOU (ac.take+go t:tm.eye+rise)
+> 「早くいらっしゃい。親方がもうナフキンをかけて、ナイフをもって、舌なめずりして、お客さま方を待っていられます。」
+req YOU (ac.take+go t:tm.eye+rise)
+say and('掛ける'.did ag:ag.rise+many th:'ナプキン'; '持つ'.ing ag:ag.rise+many th:'ナイフ'; '舌なめずり'.ing ag:ag.rise+many; ac.halt+take.ing ag:ag.rise+many th:ag.go+take) !see %100
+@語り手
+> 　二人は泣いて泣いて泣いて泣いて泣きました。
+say then(ac.bad+voice.did ag:(2 of:ag.life); ac.bad+voice.did ag:(2 of:ag.life); ac.bad+voice.did ag:(2 of:ag.life); ac.bad+voice.did ag:(2 of:ag.life); ac.bad+voice.did ag:(2 of:ag.life)) !see %100
+
+# 犬
+@語り手
+> 　そのときうしろからいきなり、
+say (ac.box+voice.did ag:th.voice+life from:pl.box+loop) !see %100
+@犬
+> 「わん、わん、ぐゎあ。」
+feel ('わん')
+→ feel ('わん')
+→ feel (th"ぐゎあ")
+@語り手
+> という声がして、あの白熊のような犬が二疋、扉をつきやぶって室の中に飛び込んできました。鍵穴の眼玉はたちまちなくなり、犬どもはううとうなってしばらく室の中をくるくる廻っていましたが、また一声
+say ('突き破る'.did ag:pic"dog" th:pic"door") !see %100
+→ say ('飛び込む'.did ag:pic"dog" n:2 to:pic"room") !see %100
+say ('似る' ag:pic"dog" to:'白熊') !see %100
+＋ say (ac.halt+eye.did ag:('目玉' of:pic"keyhole")) !see %100
+＋ say then('うなる'.did ag:pic"dog"; 'くるくる'.did ag:pic"dog" at:pic"room" dur:'しばらく') !see %100
+@犬
+> 「わん。」
+feel ('わん')
+@語り手
+> と高く吠えて、いきなり次の扉に飛びつきました。戸はがたりとひらき、犬どもは吸い込まれるように飛んで行きました。
+say then('吠える'.did ag:pic"dog"; '飛びつく'.did ag:pic"dog" to:(pic"door" of:tm.eye+link); '開く'.did ag:pic"door"; '飛び込む'.did ag:pic"dog" to:pl.box+take) !see %100
+> 　その扉の向うのまっくらやみのなかで、
+say (ac.box+voice.did ag:th.voice+life from:('真っ暗闇' of:pl.box+take)) !see %100
+@まっくらやみ
+> 「にゃあお、くゎあ、ごろごろ。」
+feel ('にゃお')
+→ feel (th"くゎあ")
+→ feel ('ごろごろ')
+@語り手
+> という声がして、それからがさがさ鳴りました。
+say ('がさがさ'.did ag:'真っ暗闇') !see %100
+> 　室はけむりのように消え、二人は寒さにぶるぶるふるえて、草の中に立っていました。
+say ('なる'.did ag:pic"room" to:'煙') !see %100
+＋ say (ac.halt+eye.did ag:pic"room") !see %100
+say ('震える'.ing ag:(2 of:ag.life) why:'寒さ') !see %100
+＋ say ('立つ'.ing.did ag:(2 of:ag.life) at:pic"grass") !see %100
+
+# 帰り道
+@語り手
+> 　見ると、上着や靴や財布やネクタイピンは、あっちの枝にぶらさがったり、こっちの根もとにちらばったりしています。風がどうと吹いてきて、草はざわざわ、木の葉はかさかさ、木はごとんごとんと鳴りました。
+say ('ぶら下がる'.ing ag:['上着'; pic"shoe"; pic"wallet"; 'ネクタイピン'] at:('枝' of:pic"tree")) !see %100
+＋ say ('散らばる'.ing ag:['上着'; pic"shoe"; pic"wallet"; 'ネクタイピン'] at:('根元' of:pic"tree")) !see %100
+say ('吹く'.did ag:pic"wind") !see %100
+＋ say and('ざわざわ'.did ag:pic"grass"; 'かさかさ'.did ag:pic"leaf"; 'ごとん' ag:pic"tree") !see %100
+> 　犬がふうとうなって戻ってきました。
+say then('うなる'.did ag:pic"dog"; ac.loop+go.did ag:pic"dog") !see %100
+> 　そしてうしろからは、
+say (ac.box+voice.ing ag:th.voice+life from:pl.box+loop) !see %100
+@猟師
+> 「旦那あ、旦那あ、」
+feel ('旦那')
+→ feel ('旦那')
+@語り手
+> と叫ぶものがあります。
+say (ac.rise+voice.ing ag:ag) !see %100
+> 　二人は俄かに元気がついて
+say ('元気' ag:(2 of:ag.life)) !see %100
+@二人
+> 「おおい、おおい、ここだぞ、早く来い。」
+feel ('おおい')
+→ feel ('おおい')
+say ('居る' ag:ME at:pl.fit+eye) !see %100
+req YOU (ac.take+go to:pl.fit+eye t:tm.eye+rise)
+@語り手
+> と叫びました。
+say (ac.rise+voice.did ag:(2 of:ag.life)) !see %100
+> 　簔帽子をかぶった専門の猟師が、草をざわざわ分けてやってきました。
+say ('かぶる'.ing ag:(ag.take+life of:'専門') th:(pic"hat" of:'蓑')) !see %100
+＋ say then(ac.part.did ag:ag.take+life th:pic"grass"; ac.take+go.did ag:ag.take+life) !see %100
+> 　そこで二人はやっと安心しました。
+say ('安心'.did ag:(2 of:ag.life)) !see %100
+> 　そして猟師のもってきた団子をたべ、途中で十円だけ山鳥を買って東京に帰りました。
+say then(ac.take+box.did ag:(2 of:ag.life) th:('団子' of:ag.take+life); '買う'.did ag:(2 of:ag.life) th:'山鳥' at:'途中' with:money"10 JPY"; ac.loop+go.did ag:(2 of:ag.life) to:'東京') !see %100
+> 　しかし、さっき一ぺん紙くずのようになった二人の顔だけは、東京に帰っても、お湯にはいっても、もうもとのとおりになおりませんでした。
+say then(ac.loop+go.did ag:(2 of:ag.life) to:'東京'; ac.box+go.did ag:(2 of:ag.life) to:'お湯'; not('直る'.did ag:(pic"face" of:(2 of:ag.life)))) !see %100

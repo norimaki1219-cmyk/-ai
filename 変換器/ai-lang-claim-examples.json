@@ -1,0 +1,6 @@
+[
+  ["実測・伝聞・未確認を、1つの発言に主張ごとに書く","#1 say and(ac.eye.did th:th\"架空の装置A\" !test %100; ac.halt.did th:th\"架空の装置B\" !hear(@Duet) %65; ac.rise.did th:th\"架空の装置C\" !unk)","次のすべて：1. 架空の装置A を確かめた［試して確かめた・100%］　2. 架空の装置B を止めた［人から聞いた（Duet）・65%］　3. 架空の装置C を本番に出した［未確認］。","All of: 1. check (past) 架空の装置A [tested · 100%]; 2. stop (past) 架空の装置B [heard (Duet) · 65%]; 3. release (past) 架空の装置C [not checked]."],
+  ["まだ確かめていない（未確認）","#1 say (ac.eye.did th:th\"架空の装置A\") !unk","架空の装置A を確かめた。［未確認］","Check (past) 架空の装置A. [not checked]"],
+  ["見込みで、確かさは0%（未確認とは別）","#1 say (ac.eye.did th:th\"架空の装置A\") !guess %0","架空の装置A を確かめた。［見込み・0%］","Check (past) 架空の装置A. [guess · 0%]"],
+  ["答えの中身を、主張ごとの根拠で書く","#2 ans re:^1 and(ac.rise.did th:th\"架空の装置B\" !see %90; not(ac.halt.did th:th\"架空の装置C\") !unk)","答え（発言#1）：次の両方：1. 架空の装置B を本番に出した［自分で見た・90%］　2. 架空の装置C を止めていない［未確認］。","Answer to message #1: Both: 1. release (past) 架空の装置B [seen · 90%]; 2. not \"stop (past) 架空の装置C\" [not checked]."]
+]
